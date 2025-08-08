@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.GameTest" tests="30" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.385Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.435">
+  <properties/>
+  <testcase name="testGetAvailableCharacters()" classname="citadels.GameTest" time="0.005"/>
+  <testcase name="testGameEndWithEightDistricts()" classname="citadels.GameTest" time="0.027"/>
+  <testcase name="testObservatoryAbility()" classname="citadels.GameTest" time="0.088"/>
+  <testcase name="testWarlordAbilityOrder()" classname="citadels.GameTest" time="0.083"/>
+  <testcase name="testGetCharacter()" classname="citadels.GameTest" time="0.008"/>
+  <testcase name="testSchoolOfMagicAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testMagicianAbilityOrder()" classname="citadels.GameTest" time="0.027"/>
+  <testcase name="testTurnPhaseInputPromptAfterCollection()" classname="citadels.GameTest" time="0.003"/>
+  <testcase name="testSchoolOfMagicDetailedAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testProcessNextTurn()" classname="citadels.GameTest" time="0.007"/>
+  <testcase name="testComprehensiveScoring()" classname="citadels.GameTest" time="0.03"/>
+  <testcase name="testRestoreFromState()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testBuildDistrictCommand()" classname="citadels.GameTest" time="0.008"/>
+  <testcase name="testGetCharacterByRank()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testGetterMethods()" classname="citadels.GameTest" time="0.001"/>
+  <testcase name="testBellTowerAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testCharacterSelectionForHumanPlayer()" classname="citadels.GameTest" time="0.003"/>
+  <testcase name="testLighthouseAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testLaboratoryAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testSmithyAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testInvalidPurpleDistrictAbility()" classname="citadels.GameTest" time="0.001"/>
+  <testcase name="testParkAbility()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testHandleCollectionPhase()" classname="citadels.GameTest" time="0.026"/>
+  <testcase name="testInitializeGame()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testBuildCommandWithIndex()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testHandDisplayFormat()" classname="citadels.GameTest" time="0.001"/>
+  <testcase name="testSaveCommand()" classname="citadels.GameTest" time="0.027"/>
+  <testcase name="testUseDistrictCommand()" classname="citadels.GameTest" time="0.002"/>
+  <testcase name="testAllCommand()" classname="citadels.GameTest" time="0.001"/>
+  <testcase name="testCreateCharacterLogic()" classname="citadels.GameTest" time="0.049"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.ThiefComprehensiveTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.991Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.011">
+  <properties/>
+  <testcase name="testEndTurn()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityTargetingKilledCharacter()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityTargetingAssassin()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityWithEmptyArgs()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityWithInvalidNumericInput()" classname="citadels.character.ThiefComprehensiveTest" time="0.002"/>
+  <testcase name="testBeginTurn()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityWithComputerPlayer()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseSpecialAbilityWithNullTargetCharacter()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testUseAbility()" classname="citadels.character.ThiefComprehensiveTest" time="0.0"/>
+  <testcase name="testGetNumber()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <testcase name="testGetTargetRank()" classname="citadels.character.ThiefComprehensiveTest" time="0.001"/>
+  <system-out><![CDATA[The Thief's ability is used via the action command.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

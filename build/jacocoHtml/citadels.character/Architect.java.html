@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Architect.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">Architect.java</span></div><h1>Architect.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.cards.DistrictCard;
+import citadels.player.Player;
+
+/**
+ * The Architect character in Citadels.
+ * Gains two extra district cards.
+ * Can build up to 3 districts per turn.
+ */
+public class Architect extends AbstractCharacter {
+
+    private int districtsBuilt;
+
+    /**
+     * Creates a new Architect character.
+     */
+    public Architect() {
+<span class="fc" id="L20">        super(7, &quot;Architect&quot;, &quot;Gains two extra district cards. &quot; +</span>
+                &quot;Can build up to 3 districts per turn.&quot;);
+<span class="fc" id="L22">        this.districtsBuilt = 0;</span>
+<span class="fc" id="L23">    }</span>
+
+    @Override
+    public int getNumber() {
+<span class="nc" id="L27">        return 7;</span>
+    }
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // Reset districts built counter
+<span class="fc" id="L33">        this.districtsBuilt = 0;</span>
+
+        // Draw two extra district cards
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        for (int i = 0; i &lt; 2; i++) {</span>
+<span class="fc" id="L37">            DistrictCard card = game.getDistrictDeck().draw();</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">            if (card != null) {</span>
+<span class="fc" id="L39">                player.getHand().add(card);</span>
+            }
+        }
+
+<span class="fc" id="L43">        game.getGameUI().showMessage(&quot;Player &quot; + (game.getPlayers().indexOf(player) + 1) +</span>
+                &quot; drew 2 cards for architect action&quot;);
+<span class="fc" id="L45">    }</span>
+
+    @Override
+    public boolean useSpecialAbility(Player player, Game game, String[] args) {
+        // The Architect's special ability is automatically applied,
+        // so there's no need for the player to use it manually
+<span class="fc" id="L51">        game.getGameUI().showMessage(&quot;The Architect's ability is passive and happens automatically.&quot;);</span>
+<span class="fc" id="L52">        return false;</span>
+    }
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // Reset districts built counter at the end of turn
+<span class="fc" id="L58">        this.districtsBuilt = 0;</span>
+<span class="fc" id="L59">    }</span>
+
+    /**
+     * Records that a district has been built this turn.
+     */
+    public void districtBuilt() {
+<span class="fc" id="L65">        this.districtsBuilt++;</span>
+<span class="fc" id="L66">    }</span>
+
+    /**
+     * Checks if the Architect can build another district this turn.
+     * @return true if the Architect can build another district, false otherwise
+     */
+    public boolean canBuildMoreDistricts() {
+<span class="fc bfc" id="L73" title="All 2 branches covered.">        return districtsBuilt &lt; 3;</span>
+    }
+
+    /**
+     * Gets the number of districts the Architect has built this turn.
+     * @return the number of districts built
+     */
+    public int getDistrictsBuilt() {
+<span class="fc" id="L81">        return districtsBuilt;</span>
+    }
+
+    /**
+     * Gets the maximum number of districts the Architect can build per turn.
+     * @return the maximum number of districts
+     */
+    public int getMaxDistrictsPerTurn() {
+<span class="fc" id="L89">        return 3;</span>
+    }
+
+    @Override
+    public void useAbility(Game game) {
+<span class="nc" id="L94">        System.out.println(&quot;The Architect's ability is passive and happens automatically.&quot;);</span>
+<span class="nc" id="L95">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

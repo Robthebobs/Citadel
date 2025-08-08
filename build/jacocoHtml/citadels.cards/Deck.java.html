@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Deck.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.cards</a> &gt; <span class="el_source">Deck.java</span></div><h1>Deck.java</h1><pre class="source lang-java linenums">package citadels.cards;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Represents a deck of cards in the Citadels game.
+ * @param &lt;T&gt; The type of car in the deck
+ */
+public class Deck&lt;T extends Card&gt; {
+    private List&lt;T&gt; cards;
+    private List&lt;T&gt; discardPile;
+
+    /**
+     * Constructor for Deck.
+     */
+<span class="fc" id="L18">    public Deck() {</span>
+<span class="fc" id="L19">        this.cards = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L20">        this.discardPile = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L21">    }</span>
+
+    /**
+     * Adds a card to the deck.
+     * @param card The card to add
+     */
+    public void addCard(T card) {
+<span class="fc" id="L28">        cards.add(card);</span>
+<span class="fc" id="L29">    }</span>
+
+    /**
+     * Adds multiple cards to the deck.
+     * @param newCards The cards to add
+     */
+    public void addCards(List&lt;T&gt; newCards) {
+<span class="fc" id="L36">        cards.addAll(newCards);</span>
+<span class="fc" id="L37">    }</span>
+
+    /**
+     * Shuffles the deck.
+     */
+    public void shuffle() {
+<span class="fc" id="L43">        Collections.shuffle(cards);</span>
+<span class="fc" id="L44">    }</span>
+
+    /**
+     * Draws a card from the top of the deck.
+     * @return The drawn card
+     */
+    public T draw() {
+<span class="fc bfc" id="L51" title="All 2 branches covered.">        if (cards.isEmpty()) {</span>
+<span class="fc" id="L52">            reshuffleDiscardPile();</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            if (cards.isEmpty()) {</span>
+<span class="fc" id="L54">                return null; // Deck is completely empty</span>
+            }
+        }
+<span class="fc" id="L57">        return cards.remove(0);</span>
+    }
+
+    /**
+     * Draws multiple cards from the top of the deck.
+     * @param count The number of cards to draw
+     * @return List of drawn cards
+     */
+    public List&lt;T&gt; drawMultiple(int count) {
+<span class="fc" id="L66">        List&lt;T&gt; drawnCards = new ArrayList&lt;&gt;();</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        for (int i = 0; i &lt; count; i++) {</span>
+<span class="fc" id="L68">            T card = draw();</span>
+<span class="fc bfc" id="L69" title="All 2 branches covered.">            if (card != null) {</span>
+<span class="fc" id="L70">                drawnCards.add(card);</span>
+            } else {
+                break; // No more cards to draw
+            }
+        }
+<span class="fc" id="L75">        return drawnCards;</span>
+    }
+
+    /**
+     * Discards a card to the discard pile.
+     * @param card The card to discard
+     */
+    public void discard(T card) {
+<span class="fc" id="L83">        discardPile.add(card);</span>
+<span class="fc" id="L84">    }</span>
+
+    /**
+     * Returns a card to the bottom of the deck.
+     * @param card The card to return
+     */
+    public void returnToBottom(T card) {
+<span class="fc" id="L91">        cards.add(cards.size(), card);</span>
+<span class="fc" id="L92">    }</span>
+
+    /**
+     * Reshuffles the discard pile back into the deck.
+     */
+    private void reshuffleDiscardPile() {
+<span class="fc" id="L98">        cards.addAll(discardPile);</span>
+<span class="fc" id="L99">        discardPile.clear();</span>
+<span class="fc" id="L100">        shuffle();</span>
+<span class="fc" id="L101">    }</span>
+
+    /**
+     * Gets the number of cards remaining in the deck.
+     * @return The number of cards
+     */
+    public int size() {
+<span class="fc" id="L108">        return cards.size();</span>
+    }
+
+    /**
+     * Gets the cards in the deck.
+     * @return List of cards
+     */
+    public List&lt;T&gt; getCards() {
+<span class="fc" id="L116">        return new ArrayList&lt;&gt;(cards);</span>
+    }
+
+    /**
+     * Adds a card to the bottom of the deck.
+     * @param card The card to add
+     */
+    public void addToBottom(T card) {
+<span class="fc" id="L124">        cards.add(cards.size(), card);</span>
+<span class="fc" id="L125">    }</span>
+
+    /**
+     * Adds multiple cards to the bottom of the deck.
+     * @param cardsToAdd The cards to add
+     */
+    public void addToBottom(List&lt;T&gt; cardsToAdd) {
+<span class="fc" id="L132">        cards.addAll(cardsToAdd);</span>
+<span class="fc" id="L133">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

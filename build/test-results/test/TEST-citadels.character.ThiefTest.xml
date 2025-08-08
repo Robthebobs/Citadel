@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.ThiefTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.002Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.071">
+  <properties/>
+  <testcase name="testCannotStealFromLowRankCharacters()" classname="citadels.character.ThiefTest" time="0.061"/>
+  <testcase name="testUseSpecialAbility()" classname="citadels.character.ThiefTest" time="0.003"/>
+  <testcase name="testUseSpecialAbilityWithInvalidArgs()" classname="citadels.character.ThiefTest" time="0.001"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.ThiefTest" time="0.0"/>
+  <testcase name="testCannotStealFromKilledCharacter()" classname="citadels.character.ThiefTest" time="0.001"/>
+  <testcase name="testStealGold()" classname="citadels.character.ThiefTest" time="0.001"/>
+  <testcase name="testKilledThiefCannotUseAbility()" classname="citadels.character.ThiefTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

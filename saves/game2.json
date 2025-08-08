@@ -1,0 +1,502 @@
+{
+  "crownOwner" : 4,
+  "currentRound" : 7,
+  "gameEnded" : false,
+  "players" : [ {
+    "id" : 1,
+    "name" : "Player 1",
+    "gold" : 9,
+    "hand" : [ {
+      "name" : "Castle",
+      "color" : "YELLOW",
+      "cost" : 4,
+      "specialAbility" : null
+    }, {
+      "name" : "Museum",
+      "color" : "PURPLE",
+      "cost" : 4,
+      "specialAbility" : "On your turn, you may place on district card from your hand face down under the Museum.  At the end of the game, you score one extra point for every card under the Museum"
+    } ],
+    "city" : [ {
+      "name" : "Tavern",
+      "color" : "GREEN",
+      "cost" : 1,
+      "specialAbility" : null
+    }, {
+      "name" : "Docks",
+      "color" : "GREEN",
+      "cost" : 3,
+      "specialAbility" : null
+    }, {
+      "name" : "Market",
+      "color" : "GREEN",
+      "cost" : 2,
+      "specialAbility" : null
+    }, {
+      "name" : "Throne Room",
+      "color" : "PURPLE",
+      "cost" : 6,
+      "specialAbility" : "Every time the Crown switches players, you receive one gold from the bank."
+    } ],
+    "character" : {
+      "name" : "Warlord",
+      "rank" : 8,
+      "description" : ""
+    }
+  }, {
+    "id" : 2,
+    "name" : "Player 2",
+    "gold" : 2,
+    "hand" : [ {
+      "name" : "Cathedral",
+      "color" : "BLUE",
+      "cost" : 5,
+      "specialAbility" : null
+    }, {
+      "name" : "Museum",
+      "color" : "PURPLE",
+      "cost" : 4,
+      "specialAbility" : "On your turn, you may place on district card from your hand face down under the Museum.  At the end of the game, you score one extra point for every card under the Museum"
+    } ],
+    "city" : [ {
+      "name" : "Monastary",
+      "color" : "BLUE",
+      "cost" : 3,
+      "specialAbility" : null
+    }, {
+      "name" : "Prison",
+      "color" : "RED",
+      "cost" : 2,
+      "specialAbility" : null
+    }, {
+      "name" : "Wishing Well",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "At the end of the game, you score one point for every OTHER purple district in your city"
+    }, {
+      "name" : "Castle",
+      "color" : "YELLOW",
+      "cost" : 4,
+      "specialAbility" : null
+    } ],
+    "character" : {
+      "name" : "Thief",
+      "rank" : 2,
+      "description" : ""
+    }
+  }, {
+    "id" : 3,
+    "name" : "Player 3",
+    "gold" : 2,
+    "hand" : [ {
+      "name" : "Map Room",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "At the end of the game, you score one point for each card in your hand."
+    }, {
+      "name" : "Quarry",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "When building, you may play a district already found in your city.  You may only have one such duplicate district in your city at any one time"
+    }, {
+      "name" : "Map Room",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "At the end of the game, you score one point for each card in your hand."
+    } ],
+    "city" : [ {
+      "name" : "Harbor",
+      "color" : "GREEN",
+      "cost" : 4,
+      "specialAbility" : null
+    }, {
+      "name" : "Keep",
+      "color" : "PURPLE",
+      "cost" : 3,
+      "specialAbility" : "The Keep cannot be destroyed by the Warlord"
+    }, {
+      "name" : "Manor",
+      "color" : "YELLOW",
+      "cost" : 3,
+      "specialAbility" : null
+    } ],
+    "character" : {
+      "name" : "Magician",
+      "rank" : 3,
+      "description" : ""
+    }
+  }, {
+    "id" : 4,
+    "name" : "Player 4",
+    "gold" : 2,
+    "hand" : [ {
+      "name" : "Factory",
+      "color" : "PURPLE",
+      "cost" : 6,
+      "specialAbility" : "Your cost for building OTHER purple district cards is reduced by one.  This does not affect the Warlord's cost for destroying the card"
+    }, {
+      "name" : "Quarry",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "When building, you may play a district already found in your city.  You may only have one such duplicate district in your city at any one time"
+    } ],
+    "city" : [ {
+      "name" : "Docks",
+      "color" : "GREEN",
+      "cost" : 3,
+      "specialAbility" : null
+    }, {
+      "name" : "Armory",
+      "color" : "PURPLE",
+      "cost" : 3,
+      "specialAbility" : "During your turn, you may destroy the Armory in order to destory any other district card of your choice in another player's city"
+    }, {
+      "name" : "Church",
+      "color" : "BLUE",
+      "cost" : 2,
+      "specialAbility" : null
+    }, {
+      "name" : "Map Room",
+      "color" : "PURPLE",
+      "cost" : 5,
+      "specialAbility" : "At the end of the game, you score one point for each card in your hand."
+    } ],
+    "character" : {
+      "name" : "King",
+      "rank" : 4,
+      "description" : ""
+    }
+  }, {
+    "id" : 5,
+    "name" : "Player 5",
+    "gold" : 0,
+    "hand" : [ {
+      "name" : "Docks",
+      "color" : "GREEN",
+      "cost" : 3,
+      "specialAbility" : null
+    }, {
+      "name" : "Museum",
+      "color" : "PURPLE",
+      "cost" : 4,
+      "specialAbility" : "On your turn, you may place on district card from your hand face down under the Museum.  At the end of the game, you score one extra point for every card under the Museum"
+    } ],
+    "city" : [ {
+      "name" : "Harbor",
+      "color" : "GREEN",
+      "cost" : 4,
+      "specialAbility" : null
+    }, {
+      "name" : "Prison",
+      "color" : "RED",
+      "cost" : 2,
+      "specialAbility" : null
+    }, {
+      "name" : "Fortress",
+      "color" : "RED",
+      "cost" : 5,
+      "specialAbility" : null
+    }, {
+      "name" : "Castle",
+      "color" : "YELLOW",
+      "cost" : 4,
+      "specialAbility" : null
+    } ],
+    "character" : {
+      "name" : "Assassin",
+      "rank" : 1,
+      "description" : ""
+    }
+  } ],
+  "districtDeck" : [ {
+    "name" : "Quarry",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "When building, you may play a district already found in your city.  You may only have one such duplicate district in your city at any one time"
+  }, {
+    "name" : "Church",
+    "color" : "BLUE",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Park",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "If you have no cards in your hand at the end of your turn, you may draw 2 cards form the District Deck."
+  }, {
+    "name" : "Watchtower",
+    "color" : "RED",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Temple",
+    "color" : "BLUE",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Harbor",
+    "color" : "GREEN",
+    "cost" : 4,
+    "specialAbility" : null
+  }, {
+    "name" : "Monastary",
+    "color" : "BLUE",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Lighthouse",
+    "color" : "PURPLE",
+    "cost" : 3,
+    "specialAbility" : "When you place the Lighthouse in your city, you may look through the District Deck, choose one card and add it to your hand.  Shuffle the deck afterwards."
+  }, {
+    "name" : "Library",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "If you choose to draw cards you you take an action, you keep both of the cards you have drawn."
+  }, {
+    "name" : "Trading Post",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Trading Post",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Church",
+    "color" : "BLUE",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Castle",
+    "color" : "YELLOW",
+    "cost" : 4,
+    "specialAbility" : null
+  }, {
+    "name" : "Cathedral",
+    "color" : "BLUE",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Market",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "School Of Magic",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "For the purposes of income, the School Of Magic is considered to be the color of your choice.  If you are the King this round, for example, the School is considered to be a noble (yellow) district."
+  }, {
+    "name" : "Watchtower",
+    "color" : "RED",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Temple",
+    "color" : "BLUE",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Laboratory",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "Once during your turn, you may discard a district card from your hand and receive one gold from the bank"
+  }, {
+    "name" : "Market",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Palace",
+    "color" : "YELLOW",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Hospital",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "Even if you are assassinated, you may take an action during your turn (but you may not build a district card or use your character's power)."
+  }, {
+    "name" : "Castle",
+    "color" : "YELLOW",
+    "cost" : 4,
+    "specialAbility" : null
+  }, {
+    "name" : "Keep",
+    "color" : "PURPLE",
+    "cost" : 3,
+    "specialAbility" : "The Keep cannot be destroyed by the Warlord"
+  }, {
+    "name" : "Poor House",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "If you have no gold at the end of your turn, receive one gold from the bank.  Gold placed on your district cards does not count as your gold for this purpose"
+  }, {
+    "name" : "Manor",
+    "color" : "YELLOW",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Temple",
+    "color" : "BLUE",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "University",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "This district costs 6 gold to build, but is worth 8 points at the end of the game"
+  }, {
+    "name" : "Manor",
+    "color" : "YELLOW",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Bell Tower",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "When you place the Bell Tower in your city, you may announce that the game will end after the round in which a player first places his 7th district.  You may do this even if the Bell Tower is your 7th district.  If the Bell Tower is later destroyed, the game end conditions return to normal"
+  }, {
+    "name" : "Battlefield",
+    "color" : "RED",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Battlefield",
+    "color" : "RED",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Tavern",
+    "color" : "GREEN",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Observatory",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "If you choose to draw cards when you take an action, you draw 3 cards, keep one of your choice, and put the other 2 on the bottom of the deck"
+  }, {
+    "name" : "Town Hall",
+    "color" : "GREEN",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Imperial Treasury",
+    "color" : "PURPLE",
+    "cost" : 4,
+    "specialAbility" : "At the end of the game, you score one point for each gold in your possesion.  Gold placed on your district cards do not count towards this total"
+  }, {
+    "name" : "Smithy",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "Once during your turn, you may pay two gold to draw 3 district cards."
+  }, {
+    "name" : "Palace",
+    "color" : "YELLOW",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Watchtower",
+    "color" : "RED",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Battlefield",
+    "color" : "RED",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Monastary",
+    "color" : "BLUE",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Trading Post",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Manor",
+    "color" : "YELLOW",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Castle",
+    "color" : "YELLOW",
+    "cost" : 4,
+    "specialAbility" : null
+  }, {
+    "name" : "Haunted City",
+    "color" : "PURPLE",
+    "cost" : 2,
+    "specialAbility" : "For the purposes of victory points, the Haunted City is considered to be of the color of your choice.  You cannot use this ability if you built it during the last round of the game"
+  }, {
+    "name" : "Palace",
+    "color" : "YELLOW",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Town Hall",
+    "color" : "GREEN",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Fortress",
+    "color" : "RED",
+    "cost" : 5,
+    "specialAbility" : null
+  }, {
+    "name" : "Market",
+    "color" : "GREEN",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Dragon Gate",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "This district costs 6 gold to build, but is worth 8 points at the end of the game"
+  }, {
+    "name" : "Manor",
+    "color" : "YELLOW",
+    "cost" : 3,
+    "specialAbility" : null
+  }, {
+    "name" : "Tavern",
+    "color" : "GREEN",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Graveyard",
+    "color" : "PURPLE",
+    "cost" : 5,
+    "specialAbility" : "When the Warlord destroys a district, you may pay one gold to take the destroyed district into your hand.  You may not do this if you are the Warlord"
+  }, {
+    "name" : "Tavern",
+    "color" : "GREEN",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Tavern",
+    "color" : "GREEN",
+    "cost" : 1,
+    "specialAbility" : null
+  }, {
+    "name" : "Prison",
+    "color" : "RED",
+    "cost" : 2,
+    "specialAbility" : null
+  }, {
+    "name" : "Great Wall",
+    "color" : "PURPLE",
+    "cost" : 6,
+    "specialAbility" : "The cost for the Warlord to destory any of your other districts is increased by one gold"
+  } ],
+  "characterDeck" : [ {
+    "name" : "Bishop",
+    "rank" : 5,
+    "description" : ""
+  } ]
+}

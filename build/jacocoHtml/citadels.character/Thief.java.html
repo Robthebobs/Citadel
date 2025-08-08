@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Thief.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">Thief.java</span></div><h1>Thief.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.player.Player;
+
+/**
+ * The Thief character in Citadels.
+ * Can choose to rob another character, taking all their gold when they take their turn.
+ */
+public class Thief extends AbstractCharacter {
+
+    private int targetRank;
+
+    /**
+     * Creates a new Thief character.
+     */
+    public Thief() {
+<span class="fc" id="L18">        super(2, &quot;Thief&quot;, &quot;Select another character whom you wish to rob. &quot; +</span>
+                &quot;When a player reveals that character to take his turn, &quot; +
+                &quot;you immediately take all of his gold. &quot; +
+                &quot;You cannot rob the Assassin or the killed character.&quot;);
+<span class="fc" id="L22">        this.targetRank = -1;</span>
+<span class="fc" id="L23">    }</span>
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // No special beginning turn actions for Thief
+<span class="fc" id="L28">    }</span>
+
+    @Override
+    public boolean useSpecialAbility(Player player, Game game, String[] args) {
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (args.length &lt; 1) {</span>
+<span class="fc" id="L33">            return false;</span>
+        }
+
+        try {
+<span class="fc" id="L37">            int rank = Integer.parseInt(args[0]);</span>
+
+            // Validate the input
+<span class="fc bfc" id="L40" title="All 4 branches covered.">            if (rank &lt; 3 || rank &gt; 8) {</span>
+<span class="fc" id="L41">                game.getGameUI().showMessage(&quot;You must choose a character with rank 3-8.&quot;);</span>
+<span class="fc" id="L42">                return false;</span>
+            }
+
+            // Cannot steal from the Assassin or the killed character
+<span class="fc" id="L46">            Character targetCharacter = game.getCharacter(rank);</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">            if (targetCharacter == null) {</span>
+                // No error message needed, ability counts as used
+<span class="fc" id="L49">                return true;</span>
+            }
+
+<span class="pc bpc" id="L52" title="1 of 2 branches missed.">            if (rank == 1) {</span>
+<span class="nc" id="L53">                game.getGameUI().showMessage(&quot;The Thief cannot target the Assassin.&quot;);</span>
+<span class="nc" id="L54">                return false;</span>
+            }
+
+<span class="fc bfc" id="L57" title="All 2 branches covered.">            if (targetCharacter.isKilled()) {</span>
+<span class="fc" id="L58">                game.getGameUI().showMessage(&quot;The Thief cannot target a character that has been killed.&quot;);</span>
+<span class="fc" id="L59">                return false;</span>
+            }
+
+            // Set the target character to be robbed
+<span class="fc" id="L63">            targetCharacter.setRobbed(true);</span>
+<span class="fc" id="L64">            this.targetRank = rank;</span>
+
+            // Display message with player number for bots
+<span class="fc bfc" id="L67" title="All 2 branches covered.">            if (player instanceof citadels.player.HumanPlayer) {</span>
+<span class="fc" id="L68">                game.getGameUI().showMessage(&quot;You chose to steal from the &quot; + game.getCharacterName(rank));</span>
+            } else {
+<span class="fc" id="L70">                int playerNumber = game.getPlayers().indexOf(player) + 1;</span>
+<span class="fc" id="L71">                game.getGameUI().showMessage(&quot;Player &quot; + playerNumber + &quot; chose to steal from the &quot; + game.getCharacterName(rank));</span>
+            }
+<span class="fc" id="L73">            return true;</span>
+
+<span class="fc" id="L75">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L76">            game.getGameUI().showMessage(&quot;Invalid character rank.&quot;);</span>
+<span class="fc" id="L77">            return false;</span>
+        }
+    }
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // No special end turn actions for Thief
+<span class="fc" id="L84">    }</span>
+
+    /**
+     * Gets the rank of the character that the Thief has chosen to rob.
+     * @return the rank of the target character, or -1 if no target has been chosen
+     */
+    public int getTargetRank() {
+<span class="fc" id="L91">        return targetRank;</span>
+    }
+
+    @Override
+    public void useAbility(Game game) {
+<span class="fc" id="L96">        System.out.println(&quot;The Thief's ability is used via the action command.&quot;);</span>
+<span class="fc" id="L97">    }</span>
+
+    @Override
+    public int getNumber() {
+<span class="fc" id="L101">        return 2;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

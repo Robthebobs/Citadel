@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.ArchitectTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.887Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.038">
+  <properties/>
+  <testcase name="testEndTurn()" classname="citadels.character.ArchitectTest" time="0.031"/>
+  <testcase name="testDistrictBuiltTracking()" classname="citadels.character.ArchitectTest" time="0.001"/>
+  <testcase name="testMaxDistrictsPerTurn()" classname="citadels.character.ArchitectTest" time="0.0"/>
+  <testcase name="testBeginTurnWithInsufficientCards()" classname="citadels.character.ArchitectTest" time="0.002"/>
+  <testcase name="testBeginTurn()" classname="citadels.character.ArchitectTest" time="0.001"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.ArchitectTest" time="0.001"/>
+  <testcase name="testSpecialAbility()" classname="citadels.character.ArchitectTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

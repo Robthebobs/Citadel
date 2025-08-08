@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>King.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">King.java</span></div><h1>King.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.cards.DistrictCard;
+import citadels.player.Player;
+
+/**
+ * The King character in Citadels.
+ * Gains one gold for each yellow (noble) district in their city.
+ * Receives the crown token and will be the first to choose characters on the next round.
+ */
+public class King extends AbstractCharacter {
+
+    /**
+     * Creates a new King character.
+     */
+    public King() {
+<span class="fc" id="L18">        super(4, &quot;King&quot;, &quot;Gains one gold for each yellow (noble) district in their city. &quot; +</span>
+                &quot;Receives the crown token and will be the first to choose characters on the next round.&quot;);
+<span class="fc" id="L20">    }</span>
+
+    @Override
+    public int getNumber() {
+<span class="fc" id="L24">        return 4;</span>
+    }
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // Count yellow (noble) districts in the player's city
+<span class="fc" id="L30">        int yellowDistricts = 0;</span>
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        for (DistrictCard district : player.getCity()) {</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">            if (district.getColor() == DistrictCard.Color.YELLOW) {</span>
+<span class="fc" id="L33">                yellowDistricts++;</span>
+            }
+<span class="fc" id="L35">        }</span>
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (yellowDistricts &gt; 0) {</span>
+<span class="fc" id="L37">            player.addGold(yellowDistricts);</span>
+<span class="fc" id="L38">            System.out.println(&quot;Player &quot; + (game.getPlayers().indexOf(player) + 1) +</span>
+                    &quot; received &quot; + yellowDistricts + &quot; gold from yellow districts.&quot;);
+        }
+<span class="fc" id="L41">    }</span>
+
+    @Override
+    public boolean useSpecialAbility(Player player, Game game, String[] args) {
+        // The King's special ability is automatically applied,
+        // so there's no need for the player to use it manually
+<span class="fc" id="L47">        game.getGameUI().showMessage(&quot;The King's ability is passive and happens automatically.&quot;);</span>
+<span class="fc" id="L48">        return false;</span>
+    }
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // No special end turn actions for King
+<span class="nc" id="L54">    }</span>
+
+    @Override
+    public void useAbility(Game game) {
+<span class="nc" id="L58">        System.out.println(&quot;The King's ability is passive and happens automatically.&quot;);</span>
+<span class="nc" id="L59">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

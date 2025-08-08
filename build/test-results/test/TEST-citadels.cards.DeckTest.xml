@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.cards.DeckTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.874Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.003">
+  <properties/>
+  <testcase name="testGetCards()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testAddCard()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testDraw()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testAddCards()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testReshuffleDiscardPile()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testReturnToBottom()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testAddToBottom()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testAddListToBottom()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testDrawMultiple()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testDiscard()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <testcase name="testShuffle()" classname="citadels.cards.DeckTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

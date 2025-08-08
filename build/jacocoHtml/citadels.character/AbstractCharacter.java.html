@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AbstractCharacter.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">AbstractCharacter.java</span></div><h1>AbstractCharacter.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.player.Player;
+
+/**
+ * Abstract base class for all characters in the Citadels game.
+ * Provides common functionality for all characters.
+ */
+public abstract class AbstractCharacter implements Character {
+    private final int rank;
+    private final String name;
+    private final String abilityDescription;
+    private boolean killed;
+    private boolean robbed;
+
+    /**
+     * Creates a new character with the specified properties.
+     * @param rank the rank of the character (1-8)
+     * @param name the name of the character
+     * @param abilityDescription the description of the character's special ability
+     */
+<span class="fc" id="L23">    public AbstractCharacter(int rank, String name, String abilityDescription) {</span>
+<span class="fc" id="L24">        this.rank = rank;</span>
+<span class="fc" id="L25">        this.name = name;</span>
+<span class="fc" id="L26">        this.abilityDescription = abilityDescription;</span>
+<span class="fc" id="L27">        this.killed = false;</span>
+<span class="fc" id="L28">        this.robbed = false;</span>
+<span class="fc" id="L29">    }</span>
+
+    @Override
+    public int getRank() {
+<span class="fc" id="L33">        return rank;</span>
+    }
+
+    @Override
+    public String getName() {
+<span class="fc" id="L38">        return name;</span>
+    }
+
+    @Override
+    public String getAbilityDescription() {
+<span class="fc" id="L43">        return abilityDescription;</span>
+    }
+
+    @Override
+    public boolean isKilled() {
+<span class="fc" id="L48">        return killed;</span>
+    }
+
+    @Override
+    public void setKilled(boolean killed) {
+<span class="fc" id="L53">        this.killed = killed;</span>
+<span class="fc" id="L54">    }</span>
+
+    @Override
+    public boolean isRobbed() {
+<span class="fc" id="L58">        return robbed;</span>
+    }
+
+    @Override
+    public void setRobbed(boolean robbed) {
+<span class="fc" id="L63">        this.robbed = robbed;</span>
+<span class="fc" id="L64">    }</span>
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // Default implementation does nothing
+<span class="nc" id="L69">    }</span>
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // Default implementation does nothing
+<span class="nc" id="L74">    }</span>
+
+    @Override
+    public void useAbility(Game game) {
+        // Default: do nothing or print a message
+<span class="nc" id="L79">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L83">        return name;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

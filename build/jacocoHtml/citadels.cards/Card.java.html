@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Card.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.cards</a> &gt; <span class="el_source">Card.java</span></div><h1>Card.java</h1><pre class="source lang-java linenums">package citadels.cards;
+
+import java.util.Objects;
+
+/**
+ * Base class for all cards in the Citadels game.
+ */
+public abstract class Card {
+    private String name;
+
+    /**
+     * Default constructor for serialization frameworks.
+     * This bypasses validation to allow properties to be set by deserialization.
+     */
+<span class="fc" id="L15">    protected Card() {</span>
+        // Set a placeholder value to avoid validation errors during deserialization
+        // This will be replaced by the proper value during deserialization
+<span class="fc" id="L18">        this.name = &quot;placeholder&quot;;</span>
+<span class="fc" id="L19">    }</span>
+
+    /**
+     * Constructor for Card.
+     * @param name The name of the card
+     */
+<span class="fc" id="L25">    public Card(String name) {</span>
+<span class="fc bfc" id="L26" title="All 2 branches covered.">        if (name == null) {</span>
+<span class="fc" id="L27">            throw new NullPointerException(&quot;Card name cannot be null&quot;);</span>
+        }
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (name.isEmpty()) {</span>
+<span class="fc" id="L30">            throw new IllegalArgumentException(&quot;Card name cannot be empty&quot;);</span>
+        }
+<span class="fc" id="L32">        this.name = name;</span>
+<span class="fc" id="L33">    }</span>
+
+    /**
+     * Gets the name of the card.
+     * @return The card name
+     */
+    public String getName() {
+<span class="fc" id="L40">        return name;</span>
+    }
+
+    /**
+     * Sets the name of the card.
+     * @param name The new card name
+     */
+    public void setName(String name) {
+<span class="fc" id="L48">        this.name = name;</span>
+<span class="fc" id="L49">    }</span>
+
+    /**
+     * Returns a string representation of this card.
+     * @return String representation
+     */
+    @Override
+    public String toString() {
+<span class="fc" id="L57">        return name;</span>
+    }
+    
+    /**
+     * Checks if this card is equal to another object.
+     * @param obj The object to compare with
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (this == obj) return true;</span>
+<span class="pc bpc" id="L68" title="1 of 4 branches missed.">        if (obj == null || getClass() != obj.getClass()) return false;</span>
+<span class="fc" id="L69">        Card card = (Card) obj;</span>
+<span class="fc" id="L70">        return Objects.equals(name, card.name);</span>
+    }
+    
+    /**
+     * Generates a hash code for this card.
+     * @return The hash code
+     */
+    @Override
+    public int hashCode() {
+<span class="fc" id="L79">        return Objects.hash(name);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

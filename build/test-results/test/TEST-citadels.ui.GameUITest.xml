@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.ui.GameUITest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.306Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.07">
+  <properties/>
+  <testcase name="testCityCommand()" classname="citadels.ui.GameUITest" time="0.036"/>
+  <testcase name="testHandCommand()" classname="citadels.ui.GameUITest" time="0.003"/>
+  <testcase name="testDisplayAllPlayersInfo()" classname="citadels.ui.GameUITest" time="0.01"/>
+  <testcase name="testShowMessage()" classname="citadels.ui.GameUITest" time="0.002"/>
+  <testcase name="testDisplayCity()" classname="citadels.ui.GameUITest" time="0.003"/>
+  <testcase name="testDisplayGold()" classname="citadels.ui.GameUITest" time="0.001"/>
+  <testcase name="testDisplayHand()" classname="citadels.ui.GameUITest" time="0.001"/>
+  <testcase name="testDisplayHelp()" classname="citadels.ui.GameUITest" time="0.001"/>
+  <testcase name="testToggleDebugMode()" classname="citadels.ui.GameUITest" time="0.001"/>
+  <testcase name="testAllCommand()" classname="citadels.ui.GameUITest" time="0.002"/>
+  <testcase name="testGoldCommand()" classname="citadels.ui.GameUITest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

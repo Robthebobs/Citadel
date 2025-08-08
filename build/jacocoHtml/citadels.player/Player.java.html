@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Player.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.player</a> &gt; <span class="el_source">Player.java</span></div><h1>Player.java</h1><pre class="source lang-java linenums">package citadels.player;
+
+import citadels.cards.CharacterCard;
+import citadels.cards.DistrictCard;
+import citadels.character.Character;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Base class for players in the Citadels game.D
+ */
+public abstract class Player {
+    protected int id;
+    protected String name;
+    protected int gold;
+    protected List&lt;DistrictCard&gt; hand;
+    protected List&lt;DistrictCard&gt; city;
+    protected CharacterCard character;
+    protected Character activeCharacter;
+    protected boolean hasBuiltDistrictThisTurn;
+
+<span class="fc" id="L23">    public Player(int id) {</span>
+<span class="fc" id="L24">        this.id = id;</span>
+<span class="fc" id="L25">        this.name = &quot;Player &quot; + id;</span>
+<span class="fc" id="L26">        this.gold = 0;</span>
+<span class="fc" id="L27">        this.hand = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L28">        this.city = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L29">        this.character = null;</span>
+<span class="fc" id="L30">        this.activeCharacter = null;</span>
+<span class="fc" id="L31">        this.hasBuiltDistrictThisTurn = false;</span>
+<span class="fc" id="L32">    }</span>
+
+    public int getId() {
+<span class="fc" id="L35">        return id;</span>
+    }
+
+    public String getName() {
+<span class="fc" id="L39">        return name;</span>
+    }
+
+    public void setName(String name) {
+<span class="fc" id="L43">        this.name = name;</span>
+<span class="fc" id="L44">    }</span>
+
+    public int getGold() {
+<span class="fc" id="L47">        return gold;</span>
+    }
+
+    public void addGold(int amount) {
+<span class="fc" id="L51">        this.gold += amount;</span>
+<span class="fc" id="L52">    }</span>
+
+    public void removeGold(int amount) {
+<span class="fc" id="L55">        this.gold = Math.max(0, this.gold - amount);</span>
+<span class="fc" id="L56">    }</span>
+
+    public List&lt;DistrictCard&gt; getHand() {
+<span class="fc" id="L59">        return hand;</span>
+    }
+
+    public void addCardToHand(DistrictCard card) {
+<span class="fc" id="L63">        hand.add(card);</span>
+<span class="fc" id="L64">    }</span>
+
+    public void removeCardFromHand(DistrictCard card) {
+<span class="fc" id="L67">        hand.remove(card);</span>
+<span class="fc" id="L68">    }</span>
+
+    public List&lt;DistrictCard&gt; getCity() {
+<span class="fc" id="L71">        return city;</span>
+    }
+
+    /**
+     * Takes income (2 gold) from the treasury.
+     */
+    public void takeIncome() {
+<span class="nc" id="L78">        gold += 2;</span>
+<span class="nc" id="L79">    }</span>
+
+    /**
+     * Takes cards from the district deck.
+     * @param deck The district deck to draw from
+     */
+    public void takeCards(List&lt;DistrictCard&gt; deck) {
+<span class="fc bfc" id="L86" title="All 4 branches covered.">        if (deck != null &amp;&amp; !deck.isEmpty()) {</span>
+<span class="fc" id="L87">            hand.addAll(deck);</span>
+        }
+<span class="fc" id="L89">    }</span>
+
+    /**
+     * Checks if the player can build a district.
+     * @param card The district card to check
+     * @return true if the player can build the district, false otherwise
+     */
+    public boolean canBuildDistrict(DistrictCard card) {
+        // Calculate effective cost after applying any discounts
+<span class="fc" id="L98">        int effectiveCost = calculateEffectiveCost(card);</span>
+        
+        // Check if player has enough gold for the effective cost
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        if (gold &lt; effectiveCost) {</span>
+<span class="fc" id="L102">            return false;</span>
+        }
+        
+        // Check for duplicates
+<span class="fc bfc" id="L106" title="All 2 branches covered.">        for (DistrictCard builtCard : city) {</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">            if (builtCard.getName().equals(card.getName())) {</span>
+<span class="fc" id="L108">                return false;</span>
+            }
+<span class="fc" id="L110">        }</span>
+        
+<span class="fc" id="L112">        return true;</span>
+    }
+
+    /**
+     * Builds a district from the player's hand.
+     * @param card The district card to build
+     * @return true if the district was built successfully, false otherwise
+     */
+    public boolean buildDistrict(DistrictCard card) {
+<span class="fc bfc" id="L121" title="All 2 branches covered.">        if (canBuildDistrict(card)) {</span>
+            try {
+                // Calculate effective cost with Factory discount
+<span class="fc" id="L124">                int effectiveCost = calculateEffectiveCost(card);</span>
+                
+<span class="fc" id="L126">                gold -= effectiveCost;</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">                if (hand.remove(card)) {</span>
+<span class="fc" id="L128">                    city.add(card);</span>
+<span class="fc" id="L129">                    return true;</span>
+                }
+                // If card removal failed, restore the gold
+<span class="fc" id="L132">                gold += effectiveCost;</span>
+<span class="nc" id="L133">            } catch (Exception e) {</span>
+                // If any error occurs, restore the gold (using original cost for safety)
+<span class="nc" id="L135">                gold += card.getCost();</span>
+<span class="fc" id="L136">            }</span>
+        }
+<span class="fc" id="L138">        return false;</span>
+    }
+
+    /**
+     * Calculates the effective cost of a district after applying any discounts.
+     * @param card The district card to calculate cost for
+     * @return The effective cost after all discounts
+     */
+    public int calculateEffectiveCost(DistrictCard card) {
+        // Calculate the cost accounting for any discounts like Factory
+<span class="fc" id="L148">        int effectiveCost = card.getCost();</span>
+        
+        // Apply Factory discount for purple districts
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        if (card.getColor() == DistrictCard.Color.PURPLE) {</span>
+            // Check if player has Factory
+<span class="fc bfc" id="L153" title="All 2 branches covered.">            for (DistrictCard built : city) {</span>
+<span class="fc bfc" id="L154" title="All 2 branches covered.">                if (built.getName().equals(&quot;Factory&quot;)) {</span>
+                    // Factory reduces cost of other purple districts by 1
+<span class="fc" id="L156">                    effectiveCost = Math.max(0, effectiveCost - 1);</span>
+<span class="fc" id="L157">                    break;</span>
+                }
+<span class="fc" id="L159">            }</span>
+        }
+        
+        // Apply Quarry discount for all districts
+<span class="fc bfc" id="L163" title="All 2 branches covered.">        for (DistrictCard built : city) {</span>
+<span class="fc bfc" id="L164" title="All 2 branches covered.">            if (built.getName().equals(&quot;Quarry&quot;)) {</span>
+                // Quarry reduces cost of all districts by 1
+<span class="fc" id="L166">                effectiveCost = Math.max(0, effectiveCost - 1);</span>
+<span class="fc" id="L167">                break;</span>
+            }
+<span class="fc" id="L169">        }</span>
+        
+<span class="fc" id="L171">        return effectiveCost;</span>
+    }
+
+    public CharacterCard getCharacter() {
+<span class="fc" id="L175">        return character;</span>
+    }
+
+    public void setCharacter(CharacterCard character) {
+<span class="fc" id="L179">        this.character = character;</span>
+<span class="fc" id="L180">    }</span>
+
+    /**
+     * Gets the player's active character.
+     * @return The player's active character, or null if none
+     */
+    public Character getActiveCharacter() {
+<span class="fc" id="L187">        return activeCharacter;</span>
+    }
+
+    /**
+     * Sets the player's active character.
+     * @param activeCharacter The character to set as active
+     */
+    public void setActiveCharacter(Character activeCharacter) {
+<span class="fc" id="L195">        this.activeCharacter = activeCharacter;</span>
+<span class="fc" id="L196">    }</span>
+
+    /**
+     * Checks if the player has already built a district in the current turn.
+     * @return true if the player has built a district this turn, false otherwise
+     */
+    public boolean hasBuiltDistrictThisTurn() {
+<span class="fc" id="L203">        return hasBuiltDistrictThisTurn;</span>
+    }
+
+    /**
+     * Sets whether the player has built a district in the current turn.
+     * @param hasBuiltDistrictThisTurn Whether the player has built a district
+     */
+    public void setHasBuiltDistrictThisTurn(boolean hasBuiltDistrictThisTurn) {
+<span class="fc" id="L211">        this.hasBuiltDistrictThisTurn = hasBuiltDistrictThisTurn;</span>
+<span class="fc" id="L212">    }</span>
+
+    /**
+     * Checks if the player has districts of all five colors.
+     * This handles special district cases like School of Magic and Haunted City.
+     *
+     * @param chosenColorForSchoolOfMagic The color chosen for School of Magic, or null if not applicable
+     * @param chosenColorForHauntedCity The color chosen for Haunted City, or null if not applicable
+     * @return true if the player has all colors, false otherwise
+     */
+    public boolean hasAllColors(DistrictCard.Color chosenColorForSchoolOfMagic, DistrictCard.Color chosenColorForHauntedCity) {
+<span class="fc" id="L223">        boolean[] colors = new boolean[5]; // red, blue, green, yellow, purple</span>
+<span class="fc" id="L224">        boolean hasSchoolOfMagic = false;</span>
+<span class="fc" id="L225">        boolean hasHauntedCity = false;</span>
+        
+        // First pass: check regular districts and identify special ones
+<span class="fc bfc" id="L228" title="All 2 branches covered.">        for (DistrictCard district : city) {</span>
+<span class="pc bpc" id="L229" title="1 of 6 branches missed.">            switch (district.getColor()) {</span>
+<span class="fc" id="L230">                case RED: colors[0] = true; break;</span>
+<span class="fc" id="L231">                case BLUE: colors[1] = true; break;</span>
+<span class="fc" id="L232">                case GREEN: colors[2] = true; break;</span>
+<span class="fc" id="L233">                case YELLOW: colors[3] = true; break;</span>
+<span class="fc" id="L234">                case PURPLE: colors[4] = true; break;</span>
+            }
+            
+            // Check for special districts that can count as any color
+<span class="fc bfc" id="L238" title="All 2 branches covered.">            if (district.getName().equals(&quot;School of Magic&quot;)) {</span>
+<span class="fc" id="L239">                hasSchoolOfMagic = true;</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">            } else if (district.getName().equals(&quot;Haunted City&quot;)) {</span>
+<span class="fc" id="L241">                hasHauntedCity = true;</span>
+            }
+<span class="fc" id="L243">        }</span>
+        
+        // Apply School of Magic color choice if set
+<span class="fc bfc" id="L246" title="All 4 branches covered.">        if (hasSchoolOfMagic &amp;&amp; chosenColorForSchoolOfMagic != null) {</span>
+<span class="pc bpc" id="L247" title="4 of 6 branches missed.">            switch (chosenColorForSchoolOfMagic) {</span>
+<span class="fc" id="L248">                case RED: colors[0] = true; break;</span>
+<span class="nc" id="L249">                case BLUE: colors[1] = true; break;</span>
+<span class="fc" id="L250">                case GREEN: colors[2] = true; break;</span>
+<span class="nc" id="L251">                case YELLOW: colors[3] = true; break;</span>
+<span class="nc" id="L252">                case PURPLE: colors[4] = true; break;</span>
+            }
+        }
+        
+        // Apply Haunted City color choice if set
+<span class="fc bfc" id="L257" title="All 4 branches covered.">        if (hasHauntedCity &amp;&amp; chosenColorForHauntedCity != null) {</span>
+<span class="pc bpc" id="L258" title="3 of 6 branches missed.">            switch (chosenColorForHauntedCity) {</span>
+<span class="fc" id="L259">                case RED: colors[0] = true; break;</span>
+<span class="nc" id="L260">                case BLUE: colors[1] = true; break;</span>
+<span class="fc" id="L261">                case GREEN: colors[2] = true; break;</span>
+<span class="fc" id="L262">                case YELLOW: colors[3] = true; break;</span>
+<span class="nc" id="L263">                case PURPLE: colors[4] = true; break;</span>
+            }
+        }
+        
+<span class="pc bpc" id="L267" title="2 of 10 branches missed.">        return colors[0] &amp;&amp; colors[1] &amp;&amp; colors[2] &amp;&amp; colors[3] &amp;&amp; colors[4];</span>
+    }
+
+    public abstract int calculateScore();
+    public abstract int chooseCharacter(List&lt;CharacterCard&gt; characterDeck);
+} 
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

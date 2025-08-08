@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.MerchantTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.984Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.007">
+  <properties/>
+  <testcase name="testEndTurn()" classname="citadels.character.MerchantTest" time="0.001"/>
+  <testcase name="testEarnGoldForMixedDistricts()" classname="citadels.character.MerchantTest" time="0.002"/>
+  <testcase name="testSpecialAbilityWithNullArgs()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <testcase name="testEarnGoldForTradeDistricts()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <testcase name="testKilledMerchantBehavior()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <testcase name="testExtraGoldWithoutTradeDistricts()" classname="citadels.character.MerchantTest" time="0.001"/>
+  <testcase name="testUseAbility()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <testcase name="testGetNumber()" classname="citadels.character.MerchantTest" time="0.001"/>
+  <testcase name="testSpecialAbility()" classname="citadels.character.MerchantTest" time="0.0"/>
+  <system-out><![CDATA[Player 1 received 2 gold from green districts.
+Player 1 collected 1 gold from merchant action
+The Merchant's ability is passive and happens automatically.
+The Merchant's ability is passive and happens automatically.
+Player 1 received 3 gold from green districts.
+Player 1 collected 1 gold from merchant action
+Player 1 received 1 gold from green districts.
+Player 1 collected 1 gold from merchant action
+Player 1 collected 1 gold from merchant action
+The Merchant's ability is passive and happens automatically.
+The Merchant's ability is passive and happens automatically.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

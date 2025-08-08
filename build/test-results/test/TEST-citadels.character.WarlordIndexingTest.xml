@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.WarlordIndexingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.074Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.004">
+  <properties/>
+  <testcase name="testDestructionCost()" classname="citadels.character.WarlordIndexingTest" time="0.002"/>
+  <testcase name="testComputerPlayerUseCase()" classname="citadels.character.WarlordIndexingTest" time="0.0"/>
+  <testcase name="testOneIndexedPlayerAndDistrict()" classname="citadels.character.WarlordIndexingTest" time="0.001"/>
+  <testcase name="testDestroyLastDistrict()" classname="citadels.character.WarlordIndexingTest" time="0.001"/>
+  <testcase name="testInvalidDistrictIndex()" classname="citadels.character.WarlordIndexingTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

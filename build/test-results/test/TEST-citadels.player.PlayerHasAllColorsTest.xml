@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.player.PlayerHasAllColorsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.262Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.002">
+  <properties/>
+  <testcase name="testHasAllColorsWithHauntedCity()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsNormal()" classname="citadels.player.PlayerHasAllColorsTest" time="0.001"/>
+  <testcase name="testHasAllColorsWithEmptyCity()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsWithBothSpecialBuildings()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsWithMissingColors()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsWithNonExistentSchoolOfMagic()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsWithSchoolOfMagic()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <testcase name="testHasAllColorsWithNonExistentHauntedCity()" classname="citadels.player.PlayerHasAllColorsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

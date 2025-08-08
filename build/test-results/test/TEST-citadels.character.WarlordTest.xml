@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.WarlordTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.080Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.004">
+  <properties/>
+  <testcase name="testDestroyDistrictReducesGold()" classname="citadels.character.WarlordTest" time="0.0"/>
+  <testcase name="testUseSpecialAbilityWithInvalidArgs()" classname="citadels.character.WarlordTest" time="0.0"/>
+  <testcase name="testGoldForMilitaryDistricts()" classname="citadels.character.WarlordTest" time="0.001"/>
+  <testcase name="testCannotDestroyDistrictWithoutGold()" classname="citadels.character.WarlordTest" time="0.0"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.WarlordTest" time="0.001"/>
+  <testcase name="testDestroyDistrict()" classname="citadels.character.WarlordTest" time="0.0"/>
+  <testcase name="testCannotDestroyWhenKilled()" classname="citadels.character.WarlordTest" time="0.001"/>
+  <system-out><![CDATA[The Warlord receives 2 gold for military (red) districts.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

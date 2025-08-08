@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.player.PlayerMethodsTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.264Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.003">
+  <properties/>
+  <testcase name="testTakeIncome()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testTakeCardsFromList()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testTakeCardsWithEmptyDeck()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testBuildDistrictNotInHand()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testBuildDistrictWithException()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testBuildDistrictAlreadyInCity()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testRemoveCardFromHand()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testCalculateEffectiveCostWithFactoryAndQuarry()" classname="citadels.player.PlayerMethodsTest" time="0.001"/>
+  <testcase name="testTakeCardsWithNullDeck()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testTakeCardsFromListComprehensive()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testCalculateEffectiveCostWithoutFactory()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testCalculateEffectiveCostWithQuarry()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <testcase name="testCalculateEffectiveCostWithFactory()" classname="citadels.player.PlayerMethodsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

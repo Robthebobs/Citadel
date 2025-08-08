@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Assassin.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">Assassin.java</span></div><h1>Assassin.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.player.Player;
+
+/**
+ * The Assassin character in Citadels.
+ * Can choose to kill another character, preventing them from taking their turn.
+ */
+public class Assassin extends AbstractCharacter {
+
+    /**
+     * Creates a new Assassin character.
+     */
+    public Assassin() {
+<span class="fc" id="L16">        super(1, &quot;Assassin&quot;, &quot;Select another character whom you wish to kill. &quot; +</span>
+                &quot;The killed character loses their turn.&quot;);
+<span class="fc" id="L18">    }</span>
+
+    @Override
+    public int getNumber() {
+<span class="fc" id="L22">        return 1;</span>
+    }
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // No special beginning turn actions for Assassin
+<span class="fc" id="L28">    }</span>
+
+    @Override
+    public boolean useSpecialAbility(Player player, Game game, String[] args) {
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        if (args.length &lt; 1) {</span>
+<span class="fc" id="L33">            return false;</span>
+        }
+
+        try {
+<span class="fc" id="L37">            int targetRank = Integer.parseInt(args[0]);</span>
+
+            // Validate the input
+<span class="fc bfc" id="L40" title="All 4 branches covered.">            if (targetRank &lt; 2 || targetRank &gt; 8) {</span>
+<span class="fc" id="L41">                game.getGameUI().showMessage(&quot;You must choose a character with rank 2-8.&quot;);</span>
+<span class="fc" id="L42">                return false;</span>
+            }
+
+            // Find the target character
+<span class="fc" id="L46">            Character targetCharacter = game.getCharacter(targetRank);</span>
+<span class="fc bfc" id="L47" title="All 2 branches covered.">            if (targetCharacter == null) {</span>
+                // No error message needed, ability counts as used
+<span class="fc" id="L49">                return true;</span>
+            }
+
+            // Kill the target character
+<span class="fc" id="L53">            targetCharacter.setKilled(true);</span>
+
+            // Display message with player number for bots
+<span class="fc bfc" id="L56" title="All 2 branches covered.">            if (player instanceof citadels.player.HumanPlayer) {</span>
+<span class="fc" id="L57">                game.getGameUI().showMessage(&quot;You chose to kill the &quot; + game.getCharacterName(targetRank));</span>
+            } else {
+<span class="fc" id="L59">                int playerNumber = game.getPlayers().indexOf(player) + 1;</span>
+<span class="fc" id="L60">                game.getGameUI().showMessage(&quot;Player &quot; + playerNumber + &quot; chose to kill the &quot; + game.getCharacterName(targetRank));</span>
+            }
+<span class="fc" id="L62">            return true;</span>
+
+<span class="fc" id="L64">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L65">            game.getGameUI().showMessage(&quot;Invalid character rank.&quot;);</span>
+<span class="fc" id="L66">            return false;</span>
+        }
+    }
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // No special end turn actions for Assassin
+<span class="fc" id="L73">    }</span>
+
+    @Override
+    public void useAbility(Game game) {
+        // For UI-triggered ability, print a message
+<span class="nc" id="L78">        System.out.println(&quot;The Assassin's ability is used via the action command.&quot;);</span>
+<span class="nc" id="L79">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

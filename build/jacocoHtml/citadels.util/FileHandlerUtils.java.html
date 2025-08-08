@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FileHandlerUtils.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.util</a> &gt; <span class="el_source">FileHandlerUtils.java</span></div><h1>FileHandlerUtils.java</h1><pre class="source lang-java linenums">package citadels.util;
+
+import citadels.GameState;
+import citadels.player.Player;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Utility class with static methods that can be shared between FileHandler implementations.
+ * This helps reduce code duplication while maintaining backward compatibility.
+ */
+<span class="nc" id="L12">public class FileHandlerUtils {</span>
+    
+    /**
+     * Creates a GameState.PlayerState from a Player object.
+     * This method is used by both FileHandler implementations.
+     * 
+     * @param player The player to create a state for
+     * @return The created PlayerState
+     */
+    public static GameState.PlayerState createPlayerState(Player player) {
+<span class="fc" id="L22">        GameState.PlayerState playerState = new GameState.PlayerState();</span>
+<span class="fc" id="L23">        playerState.setId(player.getId());</span>
+<span class="fc" id="L24">        playerState.setName(player.getName());</span>
+<span class="fc" id="L25">        playerState.setGold(player.getGold());</span>
+<span class="fc" id="L26">        playerState.setHand(new ArrayList&lt;&gt;(player.getHand()));</span>
+<span class="fc" id="L27">        playerState.setCity(new ArrayList&lt;&gt;(player.getCity()));</span>
+<span class="fc" id="L28">        playerState.setCharacter(player.getCharacter());</span>
+<span class="fc" id="L29">        return playerState;</span>
+    }
+    
+    /**
+     * Validates a filename and ensures it has a json extension.
+     * 
+     * @param filename The filename to validate
+     * @param extension The extension to ensure (including the dot, e.g. &quot;.json&quot;)
+     * @return The validated filename with extension
+     */
+    public static String validateFilename(String filename, String extension) {
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (filename == null) {</span>
+<span class="fc" id="L41">            throw new NullPointerException(&quot;Filename cannot be null&quot;);</span>
+        }
+        
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (!filename.toLowerCase().endsWith(extension)) {</span>
+<span class="fc" id="L45">            return filename + extension;</span>
+        }
+        
+<span class="fc" id="L48">        return filename;</span>
+    }
+} 
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

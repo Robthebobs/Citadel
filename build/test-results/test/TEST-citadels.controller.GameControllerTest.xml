@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.controller.GameControllerTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.183Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.055">
+  <properties/>
+  <testcase name="testFilenameValidation()" classname="citadels.controller.GameControllerTest" time="0.003"/>
+  <testcase name="testSaveGame()" classname="citadels.controller.GameControllerTest" time="0.002"/>
+  <testcase name="testGetSavedGames()" classname="citadels.controller.GameControllerTest" time="0.003"/>
+  <testcase name="testLoadExistingGame()" classname="citadels.controller.GameControllerTest" time="0.029"/>
+  <testcase name="testInitializeGameWithTooFewPlayers()" classname="citadels.controller.GameControllerTest" time="0.004"/>
+  <testcase name="testGameEndAndWinner()" classname="citadels.controller.GameControllerTest" time="0.002"/>
+  <testcase name="testSaveGameFilenameHandling()" classname="citadels.controller.GameControllerTest" time="0.002"/>
+  <testcase name="testInitializeGameWithTooManyPlayers()" classname="citadels.controller.GameControllerTest" time="0.001"/>
+  <testcase name="testInitializeGameWithValidPlayerCount()" classname="citadels.controller.GameControllerTest" time="0.001"/>
+  <testcase name="testGetPlayer()" classname="citadels.controller.GameControllerTest" time="0.001"/>
+  <testcase name="testCreateCharacterLogic()" classname="citadels.controller.GameControllerTest" time="0.002"/>
+  <testcase name="testLoadNonExistentGame()" classname="citadels.controller.GameControllerTest" time="0.001"/>
+  <testcase name="testGetHumanPlayer()" classname="citadels.controller.GameControllerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.player.HumanPlayerTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.252Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.007">
+  <properties/>
+  <testcase name="testTakeIncome()" classname="citadels.player.HumanPlayerTest" time="0.0"/>
+  <testcase name="testChooseCharacterInvalidThenValidInput()" classname="citadels.player.HumanPlayerTest" time="0.001"/>
+  <testcase name="testTakeCardsWithEmptyDeck()" classname="citadels.player.HumanPlayerTest" time="0.0"/>
+  <testcase name="testChooseCharacterValidInput()" classname="citadels.player.HumanPlayerTest" time="0.0"/>
+  <testcase name="testConstructorAndGetters()" classname="citadels.player.HumanPlayerTest" time="0.0"/>
+  <testcase name="testTakeCardsWithOneCard()" classname="citadels.player.HumanPlayerTest" time="0.0"/>
+  <testcase name="testCalculateScore()" classname="citadels.player.HumanPlayerTest" time="0.001"/>
+  <testcase name="testTakeCards()" classname="citadels.player.HumanPlayerTest" time="0.001"/>
+  <system-out><![CDATA[Enter the number of the character you want to select: Invalid input. Please enter a number.
+Enter the number of the character you want to select: Invalid choice. Please enter a number between 1 and 2
+Enter the number of the character you want to select: Invalid choice. Please enter a number between 1 and 2
+Enter the number of the character you want to select: Enter the number of the character you want to select: ]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

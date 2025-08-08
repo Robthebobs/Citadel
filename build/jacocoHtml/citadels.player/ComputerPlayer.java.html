@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ComputerPlayer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.player</a> &gt; <span class="el_source">ComputerPlayer.java</span></div><h1>ComputerPlayer.java</h1><pre class="source lang-java linenums">package citadels.player;
+
+import citadels.Game;
+import citadels.cards.CharacterCard;
+import citadels.cards.DistrictCard;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Represents a computer-controlled player in the Citadels game.
+ */
+public class ComputerPlayer extends Player {
+    public ComputerPlayer(int id) {
+<span class="fc" id="L15">        super(id);</span>
+<span class="fc" id="L16">    }</span>
+
+    @Override
+    public void takeIncome() {
+<span class="fc" id="L20">        addGold(2);</span>
+<span class="fc" id="L21">    }</span>
+
+    @Override
+    public void takeCards(List&lt;DistrictCard&gt; deck) {
+<span class="fc bfc" id="L25" title="All 2 branches covered.">        if (!deck.isEmpty()) {</span>
+            // Draw two cards and keep the one the bot wants
+<span class="fc bfc" id="L27" title="All 2 branches covered.">            if (deck.size() &gt;= 2) {</span>
+<span class="fc" id="L28">                DistrictCard card1 = deck.remove(0);</span>
+<span class="fc" id="L29">                DistrictCard card2 = deck.remove(0);</span>
+                
+                // Add both cards to hand - giving bots more options
+<span class="fc" id="L32">                addCardToHand(card1);</span>
+<span class="fc" id="L33">                addCardToHand(card2);</span>
+<span class="pc bpc" id="L34" title="1 of 2 branches missed.">            } else if (deck.size() == 1) {</span>
+                // Only one card left in the deck
+<span class="fc" id="L36">                addCardToHand(deck.remove(0));</span>
+            }
+        }
+<span class="fc" id="L39">    }</span>
+
+    @Override
+    public int calculateScore() {
+        // Calculate total points from districts (sum of costs)
+<span class="fc" id="L44">        int totalPoints = 0;</span>
+<span class="fc bfc" id="L45" title="All 2 branches covered.">        for (DistrictCard card : city) {</span>
+<span class="fc" id="L46">            totalPoints += card.getCost();</span>
+            
+            // Special district handling
+<span class="fc bfc" id="L49" title="All 2 branches covered.">            if (card.getColor() == DistrictCard.Color.PURPLE) {</span>
+                // Imperial Treasury special ability: 1 point per gold coin
+<span class="fc bfc" id="L51" title="All 2 branches covered.">                if (card.getName().equals(&quot;Imperial Treasury&quot;)) {</span>
+<span class="fc" id="L52">                    totalPoints += getGold();</span>
+                }
+            }
+<span class="fc" id="L55">        }</span>
+        
+        // Check for all colors bonus (3 points)
+<span class="fc bfc" id="L58" title="All 2 branches covered.">        if (hasAllColors(null, null)) {</span>
+<span class="fc" id="L59">            totalPoints += 3;</span>
+        }
+        
+        // Check for city completion bonus (2 points)
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (city.size() &gt;= 8) {</span>
+<span class="fc" id="L64">            totalPoints += 2;</span>
+        }
+        
+        // Special district scoring is handled in Game.endGame()
+        
+<span class="fc" id="L69">        return totalPoints;</span>
+    }
+
+    @Override
+    public int chooseCharacter(List&lt;CharacterCard&gt; characterDeck) {
+        // Always select the first available character
+<span class="fc" id="L75">        return 0;</span>
+    }
+
+    /**
+     * Returns a string representation of this player.
+     * @return String representation
+     */
+    @Override
+    public String toString() {
+<span class="fc" id="L84">        return &quot;Player &quot; + id + &quot; (&quot; + name + &quot;)&quot;;</span>
+    }
+
+    public CharacterCard selectCharacter(List&lt;CharacterCard&gt; availableCharacters) {
+<span class="fc" id="L88">        return availableCharacters.get(0);</span>
+    }
+
+    /**
+     * Performs an action for the computer player.
+     * @param game The current game state
+     */
+    public void performAction(Game game) {
+        // 1. If we have less than 2 cards, take cards
+        // 2. If we can build a district aAnd have enough gold, build it
+        // 3. Otherwise, take income
+        
+        // First check if we need cards
+<span class="fc bfc" id="L101" title="All 2 branches covered.">        if (hand.size() &lt; 2) {</span>
+<span class="fc" id="L102">            takeCards(game.getDistrictDeck().getCards());</span>
+<span class="fc" id="L103">            System.out.println(&quot;Player &quot; + id + &quot; drew cards&quot;);</span>
+<span class="fc" id="L104">            return;</span>
+        }
+        
+        // Find affordable districts to build
+<span class="fc" id="L108">        List&lt;DistrictCard&gt; affordableCards = new ArrayList&lt;&gt;();</span>
+        
+<span class="fc bfc" id="L110" title="All 2 branches covered.">        for (DistrictCard card : hand) {</span>
+<span class="pc bpc" id="L111" title="1 of 2 branches missed.">            if (canBuildDistrict(card)) {</span>
+<span class="nc" id="L112">                affordableCards.add(card);</span>
+            }
+<span class="fc" id="L114">        }</span>
+        
+        // If we can build, choose the most strategic one
+<span class="pc bpc" id="L117" title="1 of 2 branches missed.">        if (!affordableCards.isEmpty()) {</span>
+            // Prioritize by cost (higher cost is better if we can afford it)
+<span class="nc" id="L119">            DistrictCard bestCard = affordableCards.get(0);</span>
+<span class="nc bnc" id="L120" title="All 2 branches missed.">            for (DistrictCard card : affordableCards) {</span>
+<span class="nc bnc" id="L121" title="All 2 branches missed.">                if (card.getCost() &gt; bestCard.getCost()) {</span>
+<span class="nc" id="L122">                    bestCard = card;</span>
+                }
+<span class="nc" id="L124">            }</span>
+            
+<span class="nc" id="L126">            buildDistrict(bestCard);</span>
+<span class="nc" id="L127">            System.out.println(&quot;Player &quot; + id + &quot; built &quot; + bestCard.getName());</span>
+<span class="nc" id="L128">        } else {</span>
+            // No affordable cards, take income
+<span class="fc" id="L130">            takeIncome();</span>
+<span class="fc" id="L131">            System.out.println(&quot;Player &quot; + id + &quot; took income&quot;);</span>
+        }
+<span class="fc" id="L133">    }</span>
+} 
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

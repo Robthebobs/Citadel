@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.util.Game3LoadTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.453Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.006">
+  <properties/>
+  <testcase name="testLoadGame3()" classname="citadels.util.Game3LoadTest" time="0.006"/>
+  <system-out><![CDATA[Successfully loaded game3.json with 5 players
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

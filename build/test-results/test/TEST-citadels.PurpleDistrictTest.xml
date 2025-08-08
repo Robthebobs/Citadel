@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.PurpleDistrictTest" tests="20" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.822Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.04">
+  <properties/>
+  <testcase name="testKeepAbility()" classname="citadels.PurpleDistrictTest" time="0.021"/>
+  <testcase name="testObservatoryAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testFactoryDiscount()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testWishingWellAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testPoorHouseAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testSchoolOfMagicAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testQuarryAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testHauntedCityAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testHospitalAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testMapRoomAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testLibraryAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testMuseumAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testBellTowerAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testLaboratoryAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testDragonGateAndUniversityAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testSmithyAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testParkAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testGreatWallAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testThroneRoomAbility()" classname="citadels.PurpleDistrictTest" time="0.001"/>
+  <testcase name="testImperialTreasuryAbility()" classname="citadels.PurpleDistrictTest" time="0.0"/>
+  <system-out><![CDATA[Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Game will now end when a player builds their 7th district.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+Player 4 is the crowned player and goes first.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

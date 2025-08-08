@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DistrictCard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.cards</a> &gt; <span class="el_source">DistrictCard.java</span></div><h1>DistrictCard.java</h1><pre class="source lang-java linenums">package citadels.cards;
+
+import java.util.Objects;
+
+/**
+ * Represents a district card in the Citadels game.
+ */
+public class DistrictCard extends Card {
+<span class="fc" id="L9">    public enum Color {</span>
+<span class="fc" id="L10">        YELLOW, // Noble</span>
+<span class="fc" id="L11">        BLUE,   // Religious</span>
+<span class="fc" id="L12">        GREEN,  // Trade</span>
+<span class="fc" id="L13">        RED,    // Military</span>
+<span class="fc" id="L14">        PURPLE  // Special</span>
+    }
+
+    private Color color;
+    private int cost;
+    private String specialAbility; // Only for purple cards
+
+    /**
+     * Default constructor for Jackson deserialization.
+     */
+    public DistrictCard() {
+<span class="fc" id="L25">        super(); // Use Card's default constructor instead of passing empty string</span>
+<span class="fc" id="L26">        this.color = Color.YELLOW; // Default value, will be overridden</span>
+<span class="fc" id="L27">        this.cost = 0; // Default value, will be overridden</span>
+<span class="fc" id="L28">    }</span>
+
+    /**
+     * Constructor for DistrictCard.
+     * @param name The name of the district
+     * @param color The color of the district
+     * @param cost The cost in gold to build this district
+     */
+    public DistrictCard(String name, Color color, int cost) {
+<span class="fc" id="L37">        super(name);</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        if (color == null) {</span>
+<span class="fc" id="L39">            throw new NullPointerException(&quot;District color cannot be null&quot;);</span>
+        }
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (cost &lt; 0) {</span>
+<span class="fc" id="L42">            throw new IllegalArgumentException(&quot;District cost cannot be negative&quot;);</span>
+        }
+<span class="fc" id="L44">        this.color = color;</span>
+<span class="fc" id="L45">        this.cost = cost;</span>
+<span class="fc" id="L46">        this.specialAbility = null;</span>
+<span class="fc" id="L47">    }</span>
+
+    /**
+     * Constructor for DistrictCard with special ability.
+     * @param name The name of the district
+     * @param color The color of the district
+     * @param cost The cost in gold to build this district
+     * @param specialAbility Description of the special ability
+     */
+    public DistrictCard(String name, Color color, int cost, String specialAbility) {
+<span class="fc" id="L57">        super(name);</span>
+<span class="pc bpc" id="L58" title="1 of 2 branches missed.">        if (color == null) {</span>
+<span class="nc" id="L59">            throw new NullPointerException(&quot;District color cannot be null&quot;);</span>
+        }
+<span class="pc bpc" id="L61" title="1 of 2 branches missed.">        if (cost &lt; 0) {</span>
+<span class="nc" id="L62">            throw new IllegalArgumentException(&quot;District cost cannot be negative&quot;);</span>
+        }
+<span class="fc" id="L64">        this.color = color;</span>
+<span class="fc" id="L65">        this.cost = cost;</span>
+<span class="fc" id="L66">        this.specialAbility = specialAbility;</span>
+<span class="fc" id="L67">    }</span>
+
+    /**
+     * Gets the color of the district.
+     * @return The district's color
+     */
+    public Color getColor() {
+<span class="fc" id="L74">        return color;</span>
+    }
+
+    /**
+     * Sets the color of the district. Used by Jackson for deserialization.
+     * @param color The color to set
+     */
+    public void setColor(Color color) {
+<span class="fc" id="L82">        this.color = color;</span>
+<span class="fc" id="L83">    }</span>
+
+    /**
+     * Gets the cost in gold to build this district.
+     * @return The cost in gold
+     */
+    public int getCost() {
+<span class="fc" id="L90">        return cost;</span>
+    }
+
+    /**
+     * Sets the cost in gold to build this district. Used by Jackson for deserialization.
+     * @param cost The cost to set
+     */
+    public void setCost(int cost) {
+<span class="fc" id="L98">        this.cost = cost;</span>
+<span class="fc" id="L99">    }</span>
+
+    /**
+     * Gets the special ability description.
+     * @return The special ability or null if none
+     */
+    public String getSpecialAbility() {
+<span class="fc" id="L106">        return specialAbility;</span>
+    }
+
+    /**
+     * Sets the special ability description. Used by Jackson for deserialization.
+     * @param specialAbility The special ability to set
+     */
+    public void setSpecialAbility(String specialAbility) {
+<span class="fc" id="L114">        this.specialAbility = specialAbility;</span>
+<span class="fc" id="L115">    }</span>
+
+    /**
+     * Checks if this district has a special ability.
+     * @return True if it has a special ability (is purple), false otherwise
+     */
+    public boolean hasSpecialAbility() {
+<span class="pc bpc" id="L122" title="1 of 4 branches missed.">        return color == Color.PURPLE &amp;&amp; specialAbility != null;</span>
+    }
+
+    /**
+     * Returns a string representation of this district card.
+     * @return String representation
+     */
+    @Override
+    public String toString() {
+<span class="fc" id="L131">        String colorName = color.toString().toLowerCase();</span>
+<span class="fc" id="L132">        return getName() + &quot; [&quot; + colorName + cost + &quot;]&quot;;</span>
+    }
+
+    /**
+     * Returns a detailed string representation of this district card.
+     * @return Detailed string representation
+     */
+    public String toDetailedString() {
+<span class="fc" id="L140">        String colorName = color.toString().toLowerCase();</span>
+<span class="fc" id="L141">        return getName() + &quot; (&quot; + colorName + &quot;), cost: &quot; + cost;</span>
+    }
+    
+    /**
+     * Compares this district card to another object for equality.
+     * @param obj The object to compare with
+     * @return true if the objects are equal, false otherwise
+     */
+    @Override
+    public boolean equals(Object obj) {
+<span class="fc bfc" id="L151" title="All 2 branches covered.">        if (this == obj) return true;</span>
+<span class="fc bfc" id="L152" title="All 4 branches covered.">        if (obj == null || getClass() != obj.getClass()) return false;</span>
+<span class="fc bfc" id="L153" title="All 2 branches covered.">        if (!super.equals(obj)) return false;</span>
+        
+<span class="fc" id="L155">        DistrictCard that = (DistrictCard) obj;</span>
+<span class="fc bfc" id="L156" title="All 4 branches covered.">        return cost == that.cost &amp;&amp; </span>
+               color == that.color &amp;&amp; 
+<span class="fc bfc" id="L158" title="All 2 branches covered.">               Objects.equals(specialAbility, that.specialAbility);</span>
+    }
+    
+    /**
+     * Generates a hash code for this district card.
+     * @return The hash code
+     */
+    @Override
+    public int hashCode() {
+<span class="fc" id="L167">        return Objects.hash(super.hashCode(), color, cost, specialAbility);</span>
+    }
+
+    public static Color parseColor(String color) {
+<span class="fc bfc" id="L171" title="All 6 branches covered.">        switch (color.toLowerCase()) {</span>
+<span class="fc" id="L172">            case &quot;yellow&quot;: return Color.YELLOW;</span>
+<span class="fc" id="L173">            case &quot;blue&quot;: return Color.BLUE;</span>
+<span class="fc" id="L174">            case &quot;green&quot;: return Color.GREEN;</span>
+<span class="fc" id="L175">            case &quot;red&quot;: return Color.RED;</span>
+<span class="fc" id="L176">            case &quot;purple&quot;: return Color.PURPLE;</span>
+<span class="fc" id="L177">            default: throw new IllegalArgumentException(&quot;Unknown color: &quot; + color);</span>
+        }
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.controller</a> &gt; <span class="el_source">GameController.java</span></div><h1>GameController.java</h1><pre class="source lang-java linenums">package citadels.controller;
+
+import citadels.Game;
+import citadels.GameState;
+import citadels.cards.CharacterCard;
+import citadels.cards.DistrictCard;
+import citadels.character.Character;
+import citadels.config.GameConfig;
+import citadels.factory.CharacterFactory;
+import citadels.player.ComputerPlayer;
+import citadels.player.HumanPlayer;
+import citadels.player.Player;
+import citadels.util.FileHandler;
+
+import java.io.File;
+import java.util.List;
+
+/**
+ * The controller for game operations, mediating between the Game model and UI.
+ */
+public class GameController {
+    private Game game;
+    private FileHandler fileHandler;
+    
+    /**
+     * Creates a new GameController.
+     * @param game The Game instance to control
+     */
+<span class="fc" id="L29">    public GameController(Game game) {</span>
+<span class="fc" id="L30">        this.game = game;</span>
+<span class="fc" id="L31">        this.fileHandler = new FileHandler();</span>
+<span class="fc" id="L32">    }</span>
+    
+    /**
+     * Gets the saves directory path. This method can be overridden in tests.
+     * @return The saves directory path
+     */
+    protected String getSavesDirectory() {
+<span class="fc" id="L39">        return GameConfig.SAVES_DIRECTORY;</span>
+    }
+    
+    /**
+     * Initializes a new game with the specified number of players.
+     * @param numPlayers The number of players to create
+     */
+    public void initializeGame(int numPlayers) {
+<span class="fc bfc" id="L47" title="All 4 branches covered.">        if (numPlayers &lt; GameConfig.MIN_PLAYERS || numPlayers &gt; GameConfig.MAX_PLAYERS) {</span>
+<span class="fc" id="L48">            throw new IllegalArgumentException(&quot;Number of players must be between &quot; + </span>
+                GameConfig.MIN_PLAYERS + &quot; and &quot; + GameConfig.MAX_PLAYERS);
+        }
+        
+<span class="fc" id="L52">        game.initializeGame(numPlayers);</span>
+<span class="fc" id="L53">    }</span>
+    
+    /**
+     * Loads a game from a save file.
+     * @param filename The name of the save file
+     * @return true if the game was loaded successfully, false otherwise
+     */
+    public boolean loadGame(String filename) {
+<span class="fc" id="L61">        filename = ensureFileExtension(filename);</span>
+<span class="fc" id="L62">        validateFilename(filename);</span>
+        
+<span class="fc" id="L64">        File saveFile = new File(getSavesDirectory() + &quot;/&quot; + filename);</span>
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        if (!saveFile.exists()) {</span>
+<span class="fc" id="L66">            return false;</span>
+        }
+        
+        try {
+<span class="fc" id="L70">            GameState state = fileHandler.loadGame(filename);</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">            if (state != null) {</span>
+<span class="fc" id="L72">                game.restoreFromState(state);</span>
+<span class="fc" id="L73">                return true;</span>
+            }
+<span class="fc" id="L75">        } catch (Exception e) {</span>
+<span class="fc" id="L76">            System.err.println(&quot;Error loading game: &quot; + e.getMessage());</span>
+<span class="fc" id="L77">        }</span>
+        
+<span class="fc" id="L79">        return false;</span>
+    }
+    
+    /**
+     * Saves the current game state.
+     * @param filename The name of the save file
+     * @return true if the game was saved successfully, false otherwise
+     */
+    public boolean saveGame(String filename) {
+<span class="fc" id="L88">        filename = ensureFileExtension(filename);</span>
+<span class="fc" id="L89">        validateFilename(filename);</span>
+        
+        try {
+<span class="fc" id="L92">            return fileHandler.saveGame(game, filename);</span>
+<span class="fc" id="L93">        } catch (Exception e) {</span>
+<span class="fc" id="L94">            System.err.println(&quot;Error saving game: &quot; + e.getMessage());</span>
+<span class="fc" id="L95">            return false;</span>
+        }
+    }
+    
+    /**
+     * Ensures the filename has the correct extension.
+     * @param filename The filename to check
+     * @return The filename with the correct extension
+     */
+    private String ensureFileExtension(String filename) {
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (!filename.endsWith(GameConfig.SAVE_FILE_EXTENSION)) {</span>
+<span class="nc" id="L106">            filename += GameConfig.SAVE_FILE_EXTENSION;</span>
+        }
+<span class="fc" id="L108">        return filename;</span>
+    }
+    
+    /**
+     * Validates a filename to prevent path traversal.
+     * @param filename The filename to validate
+     * @throws IllegalArgumentException if the filename contains invalid characters
+     */
+    private void validateFilename(String filename) {
+<span class="pc bpc" id="L117" title="1 of 6 branches missed.">        if (filename.contains(&quot;/&quot;) || filename.contains(&quot;\\&quot;) || filename.contains(&quot;..&quot;)) {</span>
+<span class="fc" id="L118">            throw new IllegalArgumentException(&quot;Invalid filename. Filenames cannot contain path separators or parent directory references.&quot;);</span>
+        }
+<span class="fc" id="L120">    }</span>
+    
+    /**
+     * Gets the list of saved games.
+     * @return An array of save files, sorted alphabetically
+     */
+    public File[] getSavedGames() {
+<span class="fc" id="L127">        File savesDir = new File(getSavesDirectory());</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if (!savesDir.exists()) {</span>
+<span class="fc" id="L129">            savesDir.mkdir();</span>
+<span class="fc" id="L130">            return new File[0];</span>
+        }
+        
+<span class="fc" id="L133">        File[] saveFiles = savesDir.listFiles((dir, name) -&gt; name.endsWith(GameConfig.SAVE_FILE_EXTENSION));</span>
+<span class="pc bpc" id="L134" title="1 of 2 branches missed.">        if (saveFiles != null) {</span>
+<span class="fc" id="L135">            java.util.Arrays.sort(saveFiles);</span>
+        }
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">        return saveFiles != null ? saveFiles : new File[0];</span>
+    }
+    
+    /**
+     * Processes the next player's turn.
+     * @return true if the turn was processed, false otherwise
+     */
+    public boolean processPlayerTurn() {
+<span class="fc" id="L145">        return game.processNextTurn();</span>
+    }
+    
+    /**
+     * Gets the character logic for a given character card.
+     * @param card The character card
+     * @return The character logic instance
+     */
+    public Character createCharacterLogic(CharacterCard card) {
+<span class="fc" id="L154">        return CharacterFactory.createCharacter(card);</span>
+    }
+    
+    /**
+     * Gets the list of players in the game.
+     * @return The list of players
+     */
+    public List&lt;Player&gt; getPlayers() {
+<span class="fc" id="L162">        return game.getPlayers();</span>
+    }
+    
+    /**
+     * Gets the specified player.
+     * @param playerIndex The index of the player
+     * @return The player at the specified index
+     */
+    public Player getPlayer(int playerIndex) {
+<span class="fc" id="L171">        List&lt;Player&gt; players = game.getPlayers();</span>
+<span class="fc bfc" id="L172" title="All 4 branches covered.">        if (playerIndex &gt;= 0 &amp;&amp; playerIndex &lt; players.size()) {</span>
+<span class="fc" id="L173">            return players.get(playerIndex);</span>
+        }
+<span class="fc" id="L175">        return null;</span>
+    }
+    
+    /**
+     * Gets the human player (always at index 0).
+     * @return The human player
+     */
+    public HumanPlayer getHumanPlayer() {
+<span class="fc" id="L183">        List&lt;Player&gt; players = game.getPlayers();</span>
+<span class="pc bpc" id="L184" title="1 of 4 branches missed.">        if (!players.isEmpty() &amp;&amp; players.get(0) instanceof HumanPlayer) {</span>
+<span class="fc" id="L185">            return (HumanPlayer) players.get(0);</span>
+        }
+<span class="fc" id="L187">        return null;</span>
+    }
+    
+    /**
+     * Checks if the game has ended.
+     * @return true if the game has ended, false otherwise
+     */
+    public boolean isGameEnded() {
+<span class="fc" id="L195">        return game.isGameEnded();</span>
+    }
+    
+    /**
+     * Gets the winner of the game.
+     * @return The winning player
+     */
+    public Player getWinner() {
+<span class="fc" id="L203">        return game.getWinner();</span>
+    }
+} 
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

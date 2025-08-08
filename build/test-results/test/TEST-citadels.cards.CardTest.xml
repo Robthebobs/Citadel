@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.cards.CardTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.864Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.004">
+  <properties/>
+  <testcase name="testConstructorWithValidName()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testToString()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testEqualsWithEqualObjects()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testGetName()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testEqualsWithUnequalObjects()" classname="citadels.cards.CardTest" time="0.001"/>
+  <testcase name="testHashCode()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testEqualsWithDifferentClass()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testEqualsWithSameObject()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testConstructorWithNullName()" classname="citadels.cards.CardTest" time="0.001"/>
+  <testcase name="testSetName()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testConstructorWithEmptyName()" classname="citadels.cards.CardTest" time="0.0"/>
+  <testcase name="testEqualsWithNull()" classname="citadels.cards.CardTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

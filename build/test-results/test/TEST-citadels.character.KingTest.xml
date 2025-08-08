@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.KingTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.972Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.003">
+  <properties/>
+  <testcase name="testEarnGoldForNobleDistricts()" classname="citadels.character.KingTest" time="0.0"/>
+  <testcase name="testEarnGoldForMixedDistricts()" classname="citadels.character.KingTest" time="0.001"/>
+  <testcase name="testCrownHandling()" classname="citadels.character.KingTest" time="0.0"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.KingTest" time="0.0"/>
+  <testcase name="testGetNumber()" classname="citadels.character.KingTest" time="0.001"/>
+  <testcase name="testNoGoldForNonNobleDistricts()" classname="citadels.character.KingTest" time="0.0"/>
+  <testcase name="testSpecialAbility()" classname="citadels.character.KingTest" time="0.001"/>
+  <system-out><![CDATA[Player 1 received 3 gold from yellow districts.
+Player 1 received 2 gold from yellow districts.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

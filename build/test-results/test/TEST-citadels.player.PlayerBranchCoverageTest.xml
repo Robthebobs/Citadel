@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.player.PlayerBranchCoverageTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.260Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.002">
+  <properties/>
+  <testcase name="testCalculateEffectiveCostAllBranches()" classname="citadels.player.PlayerBranchCoverageTest" time="0.0"/>
+  <testcase name="testTakeCardsWithDifferentDeckSizes()" classname="citadels.player.PlayerBranchCoverageTest" time="0.0"/>
+  <testcase name="testBuildDistrictDuplicate()" classname="citadels.player.PlayerBranchCoverageTest" time="0.0"/>
+  <testcase name="testBuildDistrictCardNotInHand()" classname="citadels.player.PlayerBranchCoverageTest" time="0.0"/>
+  <testcase name="testBuildDistrictErrorHandling()" classname="citadels.player.PlayerBranchCoverageTest" time="0.001"/>
+  <testcase name="testBuildDistrictInsufficientGold()" classname="citadels.player.PlayerBranchCoverageTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

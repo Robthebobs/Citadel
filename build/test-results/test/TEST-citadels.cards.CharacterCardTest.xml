@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.cards.CharacterCardTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.869Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.004">
+  <properties/>
+  <testcase name="testToString()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <testcase name="testConstructorAndGetters()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <testcase name="testInvalidParameters()" classname="citadels.cards.CharacterCardTest" time="0.002"/>
+  <testcase name="testConstructorWithDescription()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <testcase name="testHashCode()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <testcase name="testEquals()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <testcase name="testIsCharacter()" classname="citadels.cards.CharacterCardTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

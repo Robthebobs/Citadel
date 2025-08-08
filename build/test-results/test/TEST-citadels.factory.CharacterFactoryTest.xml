@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.factory.CharacterFactoryTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.245Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.003">
+  <properties/>
+  <testcase name="testCreateThief()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateCharacterWithUnknownName()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateMerchant()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateAssassin()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateMagician()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateKing()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateWarlord()" classname="citadels.factory.CharacterFactoryTest" time="0.001"/>
+  <testcase name="testCreateArchitect()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateCharacterCaseInsensitive()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateCharacterWithNullCard()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <testcase name="testCreateBishop()" classname="citadels.factory.CharacterFactoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

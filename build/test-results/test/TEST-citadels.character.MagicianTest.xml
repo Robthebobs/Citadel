@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.character.MagicianTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.975Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.008">
+  <properties/>
+  <testcase name="testRedrawCards()" classname="citadels.character.MagicianTest" time="0.002"/>
+  <testcase name="testKilledMagicianCannotUseAbility()" classname="citadels.character.MagicianTest" time="0.0"/>
+  <testcase name="testSwapHandsWithPlayer()" classname="citadels.character.MagicianTest" time="0.0"/>
+  <testcase name="testRedrawSubsetOfCards()" classname="citadels.character.MagicianTest" time="0.0"/>
+  <testcase name="testBasicProperties()" classname="citadels.character.MagicianTest" time="0.0"/>
+  <testcase name="testInvalidArguments()" classname="citadels.character.MagicianTest" time="0.001"/>
+  <testcase name="testGetNumber()" classname="citadels.character.MagicianTest" time="0.0"/>
+  <testcase name="testSwapWithEmptyHand()" classname="citadels.character.MagicianTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.cards.DistrictCardTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:15.879Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.003">
+  <properties/>
+  <testcase name="testNonPurpleCardWithSpecialAbility()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testCreateDistrictCard()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testSelfEquality()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testToString()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testParseColorInvalid()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testToDetailedString()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testParseColorValid()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testCreateDistrictCardWithNegativeCost()" classname="citadels.cards.DistrictCardTest" time="0.001"/>
+  <testcase name="testHashCode()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testEquals()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testCreateDistrictCardWithSpecialAbility()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <testcase name="testCreateDistrictCardWithNullColor()" classname="citadels.cards.DistrictCardTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

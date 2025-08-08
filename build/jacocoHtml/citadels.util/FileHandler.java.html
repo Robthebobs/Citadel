@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FileHandler.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.util</a> &gt; <span class="el_source">FileHandler.java</span></div><h1>FileHandler.java</h1><pre class="source lang-java linenums">package citadels.util;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import citadels.Game;
+import citadels.GameState;
+import citadels.config.GameConfig;
+import citadels.player.Player;
+
+import java.io.File;
+import java.io.IOException;
+import java.util.ArrayList;
+
+/**
+ * Handles saving and loading game states to/from files.
+ */
+public class FileHandler {
+    private final ObjectMapper objectMapper;
+
+    /**
+     * Constructor for FileHandler.
+     * Initializes the ObjectMapper with pretty printing enabled.
+     */
+    public FileHandler() {
+<span class="fc" id="L25">        this(true);</span>
+<span class="fc" id="L26">    }</span>
+    
+    /**
+     * Constructor for FileHandler with option to skip directory initialization.
+     * @param initializeDirectory If true, ensures the save directory exists
+     */
+<span class="fc" id="L32">    public FileHandler(boolean initializeDirectory) {</span>
+<span class="fc" id="L33">        this.objectMapper = new ObjectMapper();</span>
+<span class="fc" id="L34">        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (initializeDirectory) {</span>
+<span class="fc" id="L36">            ensureSaveDirectoryExists();</span>
+        }
+<span class="fc" id="L38">    }</span>
+    
+    /**
+     * Gets the saves directory path. This method can be overridden in tests.
+     * @return The saves directory path
+     */
+    protected String getSavesDirectory() {
+<span class="fc" id="L45">        return GameConfig.SAVES_DIRECTORY;</span>
+    }
+
+    /**
+     * Ensures the save directory exists.
+     * @throws RuntimeException if directory creation fails
+     */
+    public void ensureSaveDirectoryExists() {
+<span class="fc" id="L53">        File savesDir = new File(getSavesDirectory());</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (!savesDir.exists()) {</span>
+<span class="fc" id="L55">            boolean created = savesDir.mkdirs();</span>
+<span class="pc bpc" id="L56" title="1 of 2 branches missed.">            if (!created) {</span>
+<span class="nc" id="L57">                throw new RuntimeException(&quot;Failed to create save directory: &quot; + getSavesDirectory());</span>
+            }
+<span class="fc bfc" id="L59" title="All 2 branches covered.">        } else if (!savesDir.isDirectory()) {</span>
+<span class="fc" id="L60">            throw new RuntimeException(&quot;Save path exists but is not a directory: &quot; + getSavesDirectory());</span>
+        }
+<span class="fc" id="L62">    }</span>
+
+    /**
+     * Saves the current game state to a file.
+     * @param game The game to save
+     * @param filename The name of the file to save to
+     * @return True if the save was successful, false otherwise
+     */
+    public boolean saveGame(Game game, String filename) {
+<span class="fc" id="L71">        filename = FileHandlerUtils.validateFilename(filename, GameConfig.SAVE_FILE_EXTENSION);</span>
+        
+        try {
+<span class="fc" id="L74">            GameState state = new GameState();</span>
+<span class="fc" id="L75">            state.setCrownOwner(game.getCrownOwner());</span>
+<span class="fc" id="L76">            state.setCurrentRound(game.getCurrentRound());</span>
+<span class="fc" id="L77">            state.setGameEnded(game.isGameEnded());</span>
+
+<span class="fc" id="L79">            ArrayList&lt;GameState.PlayerState&gt; playerStates = new ArrayList&lt;GameState.PlayerState&gt;();</span>
+<span class="fc bfc" id="L80" title="All 2 branches covered.">            for (Player player : game.getPlayers()) {</span>
+<span class="fc" id="L81">                playerStates.add(FileHandlerUtils.createPlayerState(player));</span>
+<span class="fc" id="L82">            }</span>
+<span class="fc" id="L83">            state.setPlayers(playerStates);</span>
+
+<span class="fc" id="L85">            state.setDistrictDeck(new ArrayList&lt;&gt;(game.getDistrictDeck().getCards()));</span>
+<span class="fc" id="L86">            state.setCharacterDeck(new ArrayList&lt;&gt;(game.getCharacterDeck()));</span>
+
+<span class="fc" id="L88">            File file = new File(getSavesDirectory(), filename);</span>
+<span class="fc bfc" id="L89" title="All 2 branches covered.">            if (file.exists()) {</span>
+<span class="fc" id="L90">                throw new IllegalArgumentException(&quot;A save file with this name already exists. Please choose a different name.&quot;);</span>
+            }
+<span class="fc" id="L92">            objectMapper.writeValue(file, state);</span>
+<span class="fc" id="L93">            return true;</span>
+<span class="fc" id="L94">        } catch (IOException e) {</span>
+<span class="fc" id="L95">            e.printStackTrace();</span>
+<span class="fc" id="L96">            return false;</span>
+        }
+    }
+
+    /**
+     * Loads a game state from a file.
+     * @param filename The name of the file to load from
+     * @return The loaded game state, or null if loading failed
+     */
+    public GameState loadGame(String filename) {
+        try {
+<span class="fc" id="L107">            File file = new File(getSavesDirectory(), filename);</span>
+<span class="fc" id="L108">            return objectMapper.readValue(file, GameState.class);</span>
+<span class="fc" id="L109">        } catch (IOException e) {</span>
+<span class="fc" id="L110">            e.printStackTrace();</span>
+<span class="fc" id="L111">            return null;</span>
+        }
+    }
+} 
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>

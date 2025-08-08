@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="citadels.util.FileHandlerUtilsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2025-05-23T11:34:16.452Z" hostname="vlan-2646-10-19-124-253.student.wireless.sydney.edu.au" time="0.001">
+  <properties/>
+  <testcase name="testValidateFilenameAddExtension()" classname="citadels.util.FileHandlerUtilsTest" time="0.0"/>
+  <testcase name="testCreatePlayerState()" classname="citadels.util.FileHandlerUtilsTest" time="0.0"/>
+  <testcase name="testValidateFilenameWithExtension()" classname="citadels.util.FileHandlerUtilsTest" time="0.0"/>
+  <testcase name="testValidateFilenameCaseInsensitive()" classname="citadels.util.FileHandlerUtilsTest" time="0.0"/>
+  <testcase name="testValidateFilenameWithNull()" classname="citadels.util.FileHandlerUtilsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

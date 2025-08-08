@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Warlord.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Citadel</a> &gt; <a href="index.source.html" class="el_package">citadels.character</a> &gt; <span class="el_source">Warlord.java</span></div><h1>Warlord.java</h1><pre class="source lang-java linenums">package citadels.character;
+
+import citadels.Game;
+import citadels.cards.DistrictCard;
+import citadels.player.Player;
+
+import java.util.List;
+
+/**
+ * Represents the Warlord character in Citadels.
+ * The Warlord can destroy a district by paying its cost minus 1.
+ */
+public class Warlord extends AbstractCharacter {
+
+    /**
+     * Creates a new Warlord character.
+     */
+    public Warlord() {
+<span class="fc" id="L19">        super(8, &quot;Warlord&quot;, &quot;Can destroy a district by paying its cost minus 1. &quot; +</span>
+                &quot;Cannot destroy completed cities or certain districts.&quot;);
+<span class="fc" id="L21">    }</span>
+
+    @Override
+    public int getNumber() {
+<span class="fc" id="L25">        return 8;</span>
+    }
+
+    @Override
+    public void beginTurn(Player player, Game game) {
+        // The Warlord earns one gold for each military (red) district in their city
+<span class="fc" id="L31">        int militaryDistricts = 0;</span>
+<span class="fc bfc" id="L32" title="All 2 branches covered.">        for (citadels.cards.DistrictCard district : player.getCity()) {</span>
+<span class="pc bpc" id="L33" title="1 of 2 branches missed.">            if (district.getColor() == citadels.cards.DistrictCard.Color.RED) {</span>
+<span class="fc" id="L34">                militaryDistricts++;</span>
+            }
+<span class="fc" id="L36">        }</span>
+<span class="fc bfc" id="L37" title="All 2 branches covered.">        if (militaryDistricts &gt; 0) {</span>
+<span class="fc" id="L38">            player.addGold(militaryDistricts);</span>
+<span class="fc" id="L39">            System.out.println(&quot;The Warlord receives &quot; + militaryDistricts +</span>
+                    &quot; gold for military (red) districts.&quot;);
+        }
+<span class="fc" id="L42">    }</span>
+
+    @Override
+    public boolean useSpecialAbility(Player player, Game game, String[] args) {
+<span class="fc bfc" id="L46" title="All 2 branches covered.">        if (isKilled()) {</span>
+<span class="fc" id="L47">            game.getGameUI().showMessage(&quot;The Warlord is dead and cannot use their ability.&quot;);</span>
+<span class="fc" id="L48">            return false;</span>
+        }
+
+        // Check if enough arguments are provided
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (args.length &lt; 2) {</span>
+<span class="fc" id="L53">            game.getGameUI().showMessage(&quot;Specify target player and district to destroy. &quot; +</span>
+                    &quot;Usage: ability warlord &lt;player_index&gt; &lt;district_index&gt;&quot;);
+<span class="fc" id="L55">            return false;</span>
+        }
+
+        try {
+            // Parse target player and district indices
+<span class="fc" id="L60">            int targetPlayerIndex = Integer.parseInt(args[0]);</span>
+<span class="fc" id="L61">            int districtIndex = Integer.parseInt(args[1]);</span>
+            
+            // Convert from 1-indexed to 0-indexed for internal use
+<span class="fc" id="L64">            targetPlayerIndex = targetPlayerIndex - 1;</span>
+<span class="fc" id="L65">            districtIndex = districtIndex - 1;</span>
+
+<span class="fc" id="L67">            List&lt;Player&gt; players = game.getPlayers();</span>
+
+            // Validate target player index
+<span class="pc bpc" id="L70" title="1 of 4 branches missed.">            if (targetPlayerIndex &lt; 0 || targetPlayerIndex &gt;= players.size()) {</span>
+<span class="fc" id="L71">                game.getGameUI().showMessage(&quot;The Warlord chose player &quot; + (targetPlayerIndex + 1) + &quot;, &quot; +</span>
+                        &quot;but that player is not in the game.&quot;);
+<span class="fc" id="L73">                return false;</span>
+            }
+
+<span class="fc" id="L76">            Player targetPlayer = players.get(targetPlayerIndex);</span>
+<span class="fc" id="L77">            List&lt;DistrictCard&gt; targetCity = targetPlayer.getCity();</span>
+
+            // Validate district index
+<span class="fc bfc" id="L80" title="All 4 branches covered.">            if (districtIndex &lt; 0 || districtIndex &gt;= targetCity.size()) {</span>
+<span class="fc" id="L81">                game.getGameUI().showMessage(&quot;The Warlord chose district &quot; + (districtIndex + 1) + &quot;, &quot; +</span>
+                        &quot;but that district is not in the target city.&quot;);
+<span class="fc" id="L83">                return false;</span>
+            }
+
+<span class="fc" id="L86">            DistrictCard targetDistrict = targetCity.get(districtIndex);</span>
+
+            // Use Game's canDestroyDistrict method to check if destruction is allowed
+<span class="fc" id="L89">            int destructionCost = game.canDestroyDistrict(player, targetPlayer, targetDistrict);</span>
+<span class="fc bfc" id="L90" title="All 2 branches covered.">            if (destructionCost &lt; 0) {</span>
+<span class="fc" id="L91">                return false;</span>
+            }
+
+            // Execute the destruction
+<span class="fc" id="L95">            player.removeGold(destructionCost);</span>
+<span class="fc" id="L96">            targetCity.remove(districtIndex);</span>
+
+<span class="fc" id="L98">            game.getGameUI().showMessage(&quot;The Warlord destroyed &quot; + targetDistrict.getName() +</span>
+<span class="fc" id="L99">                    &quot; in &quot; + targetPlayer.getName() + &quot;'s city for &quot; + destructionCost + &quot; gold.&quot;);</span>
+
+<span class="fc" id="L101">            return true;</span>
+
+<span class="fc" id="L103">        } catch (NumberFormatException e) {</span>
+<span class="fc" id="L104">            game.getGameUI().showMessage(&quot;Invalid arguments. Usage: ability warlord &lt;player_index&gt; &lt;district_index&gt;&quot;);</span>
+<span class="fc" id="L105">            return false;</span>
+        }
+    }
+
+    @Override
+    public void endTurn(Player player, Game game) {
+        // Default implementation does nothing
+<span class="nc" id="L112">    }</span>
+
+    @Override
+    public void useAbility(Game game) {
+<span class="nc" id="L116">        System.out.println(&quot;The Warlord's ability is used via the action command.&quot;);</span>
+<span class="nc" id="L117">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.10.202304240956</span></div></body></html>
